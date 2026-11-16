@@ -34,11 +34,13 @@
 }
 .hero-name,
 .hero-tagline,
+.hero-intro,
 .hero .hero-status {
   translate: 0 calc(var(--lift) * -0.1);
 }
 .hero-name,
 .hero-tagline,
+.hero-intro,
 .hero-status {
   position: relative;
   z-index: 3;
@@ -50,10 +52,42 @@
   letter-spacing: -0.01em;
 }
 
+/* How wide the words under the name may run: on desktop they stop short of
+   the portrait's face, which starts a little left of the window's middle. */
+.hero-text {
+  --words: min(520px, calc(50vw - 84px));
+}
+
+/* The stack line: a | before every part, drawn by CSS so screen readers read
+   a plain list. The list starts one separator-width to the left and clips it,
+   so the | in front of the first part on each line never shows. */
 .hero-tagline {
-  margin-top: 14px;
-  max-width: 27em;
-  font-size: 18px;
+  --sep: 1.5em;
+  display: flex;
+  flex-wrap: wrap;
+  margin: 16px 0 0 calc(var(--sep) * -1);
+  padding: 0;
+  max-width: calc(var(--words) + var(--sep));
+  clip-path: inset(0 0 0 var(--sep));
+  list-style: none;
+  font: 600 16px/1.6 var(--font-bold);
+  color: var(--accent);
+}
+.hero-tagline li::before {
+  content: '|';
+  content: '|' / '';
+  display: inline-block;
+  width: var(--sep);
+  text-align: center;
+  font-weight: 400;
+  color: var(--text-2);
+  opacity: 0.55;
+}
+
+.hero-intro {
+  margin-top: 10px;
+  max-width: var(--words);
+  font-size: 17px;
   color: var(--text-2);
 }
 
@@ -114,49 +148,77 @@
   translate: 0 calc(var(--lift) * -0.5);
 }
 
+/* Short windows: the words sit tighter, and the status line moves under the
+   intro, clear of the band. */
+@media (max-height: 760px) {
+  .hero-text {
+    padding-top: clamp(28px, 5vh, 104px);
+  }
+  .hero-intro {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .hero .hero-status {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    margin-top: 16px;
+  }
+}
+
+/* Tablets and phones: no room beside the portrait, so the words take the top
+   and the portrait (--portrait tall) stands under them in a space of its own.
+   The hero grows to fit; when that makes it taller than the window it scrolls
+   until its bottom edge reaches the window's, and pins there (Hero.jsx sets
+   --hero-h). The band keeps to just under the collar, which sits 37% of the
+   portrait's height up from the bottom. */
 @media (max-width: 960px) {
+  .hero {
+    --portrait: min(520px, 62vw);
+    top: min(0px, calc(100svh - var(--hero-h, 100svh)));
+    height: auto;
+    min-height: clamp(620px, calc(100svh - 76px), 860px);
+  }
+  .hero-text {
+    --words: 560px;
+    /* The portrait's hair starts 7% down the picture. */
+    padding-bottom: calc(var(--portrait) * 0.93 + 16px);
+  }
+  .hero .hero-status {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    margin-top: 16px;
+  }
   .hero-band {
-    top: 75%;
+    top: auto;
+    bottom: calc(var(--portrait) * 0.33 - 96px);
+    height: 96px;
   }
   .hero-portrait {
-    height: 74%;
+    height: var(--portrait);
     transform: translateX(-24%);
   }
 }
 
-/* Short windows: the status line moves under the tagline, clear of the band. */
-@media (max-height: 760px) {
-  .hero .hero-status {
-    position: relative;
-    left: auto;
-    bottom: auto;
-    margin-top: 16px;
-  }
-}
-
-/* Phones: the words stack at the top, the portrait stands centered. */
+/* Phones: the portrait stands centered. */
 @media (max-width: 640px) {
   /* The phone header wraps to three rows, so the hero gets less height. */
   .hero {
-    height: clamp(560px, calc(100svh - 150px), 760px);
+    --portrait: min(400px, 104vw);
+    min-height: clamp(560px, calc(100svh - 150px), 760px);
   }
-  .hero .hero-status {
-    position: relative;
-    left: auto;
-    bottom: auto;
-    margin-top: 16px;
-  }
-  .hero-band {
-    top: 81%;
+  .hero-intro {
+    font-size: 16px;
   }
   .hero-portrait {
-    height: 58%;
     transform: translateX(-52%);
   }
   /* Here the words sit right above the portrait, so they rise a little
      faster than it and fade sooner, instead of the portrait rising into them. */
   .hero-name,
   .hero-tagline,
+  .hero-intro,
   .hero .hero-status {
     translate: 0 calc(var(--lift) * -0.6);
   }
@@ -169,6 +231,7 @@
 @media (prefers-reduced-motion: reduce) {
   .hero {
     position: relative;
+    top: auto;
   }
   .hero-track {
     animation: none;

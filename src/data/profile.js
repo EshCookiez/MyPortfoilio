@@ -9,10 +9,12 @@ export const profile = {
   location: 'Cebu City, Philippines',
   status: 'Open to new roles',
   headline: 'I build web platforms, mobile apps and the tools that keep a team shipping.',
+  // The hero: `tagline` is the line under the name (shown with | between the
+  // parts), `intro` the paragraph below it.
+  tagline: ['React', 'Next.js', 'TypeScript', 'React Native', 'Node.js', 'Full-Stack Web & Mobile Development'],
   intro:
-    'Junior software developer at Homes.ph, a real estate platform for the Philippines. I work across the stack: Next.js on the web, React Native on mobile, the APIs between them, and desktop tools that automate the team’s day.',
+    'I specialize in building responsive websites, interactive dashboards, and cross-platform mobile applications. My skills cover modern UI development, REST API integration, backend development, and database management, with a focus on clean code, performance, and user experience.',
   shortName: 'JV',
-  tagline: 'Junior software developer at Homes.ph, building for the web, phones and the desktop.',
   focus: ['Web', 'Mobile', 'Desktop'],
   // A cut-out on a transparent background, 1000 × 1000.
   photo: '/files/portrait-suit.webp',

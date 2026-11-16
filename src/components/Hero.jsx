@@ -7,9 +7,10 @@ import './Hero.css';
 const WORDS = `${profile.focus.join(' · ').toUpperCase()} · `;
 
 // Parallax as Work slides up over the pinned hero: sets --p (0 to 1, how much
-// of the hero Work covers) and --lift (the same in pixels) once per frame while
-// scrolling. Hero.css turns those into each layer's speed. Nothing runs for
-// visitors who prefer less motion.
+// of the hero's on-screen part Work covers) and --lift (the same in pixels)
+// once per frame while scrolling. Hero.css turns those into each layer's speed.
+// Also sets --hero-h, so a hero taller than the window (on narrow screens)
+// pins by its bottom edge. Nothing runs for visitors who prefer less motion.
 function useParallax(heroRef) {
   useEffect(() => {
     const hero = heroRef.current;
@@ -20,9 +21,11 @@ function useParallax(heroRef) {
     const update = () => {
       frame = 0;
       const height = hero.offsetHeight;
-      const p = Math.min(1, Math.max(0, 1 - work.getBoundingClientRect().top / height));
+      const visible = Math.min(height, window.innerHeight);
+      const p = Math.min(1, Math.max(0, 1 - work.getBoundingClientRect().top / visible));
+      hero.style.setProperty('--hero-h', `${height}px`);
       hero.style.setProperty('--p', p.toFixed(4));
-      hero.style.setProperty('--lift', `${(p * height).toFixed(1)}px`);
+      hero.style.setProperty('--lift', `${(p * visible).toFixed(1)}px`);
       hero.toggleAttribute('data-covered', p >= 1);
     };
     const schedule = () => {
@@ -32,8 +35,12 @@ function useParallax(heroRef) {
     update();
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
+    // The hero's height also changes when its fonts load and the text rewraps.
+    const resized = new ResizeObserver(schedule);
+    resized.observe(hero);
     return () => {
       cancelAnimationFrame(frame);
+      resized.disconnect();
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
     };
@@ -50,8 +57,13 @@ const Hero = () => {
         <h1 id="hero-name" {...follow(0, 'hero-name')}>
           Hi, I’m {profile.shortName}.
         </h1>
-        <p {...follow(1, 'hero-tagline')}>{profile.tagline}</p>
-        <p {...follow(2, 'hero-status')}>
+        <ul {...follow(1, 'hero-tagline')}>
+          {profile.tagline.map((part) => (
+            <li key={part}>{part}</li>
+          ))}
+        </ul>
+        <p {...follow(2, 'hero-intro')}>{profile.intro}</p>
+        <p {...follow(3, 'hero-status')}>
           {profile.location}
           <br />
           <strong>{profile.status}</strong>
