@@ -25,7 +25,7 @@ const Work = () => (
     <div className="container">
       <p {...follow(0, 'eyebrow')}>Work</p>
       <h2 id="work-title" {...follow(1, 'section-title')}>
-        Four things I built in 2026.
+        Four things I’ve built.
       </h2>
 
       <div className="work-grid">

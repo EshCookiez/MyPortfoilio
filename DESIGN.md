@@ -16,7 +16,7 @@ So the page is **hero → work → about → contact**, and nothing sits between
 
 | Part | Background | What it holds |
 |---|---|---|
-| Header + hero | `--page` | Name, plain-word nav (Work, About, Contact, Resume), a sun or moon icon that switches the theme. "Hi, I'm JV.", the tagline, location and status, a gold band running "WEB · MOBILE · DESKTOP" and the cut-out portrait standing in front of it. |
+| Header + hero | `--page` | Name, plain-word nav (Work, About, Contact, Resume), a sun or moon icon that switches the theme. "Hi, I'm JV.", the stack line (React \| Next.js \| … \| Full-Stack Web & Mobile Development), a short intro, a GitHub button, location and status, a gold band running "WEB · MOBILE · DESKTOP" and the cut-out portrait standing in front of it. Under 960px the portrait stands below the words instead of beside them. |
 | Work | `--surface-a` | Four projects in a 2×2 grid: picture, number, title, dates and role, a two-line blurb, four stack items, links. School and hackathon projects in one "Also built" line. |
 | About | `--page` | Experience (jobs, degree, certificates) and skills, side by side. |
 | Gold band | gold | "OPEN TO NEW ROLES", moving. |
@@ -45,7 +45,7 @@ No two neighbours share a background.
 | `--accent` | `#F2C14E` | `#2A62A3` | Labels, numbers, years, link hover, focus ring |
 | `--underline` | `#F2C14E` | `#E0A92B` | Link underlines (decorative) |
 | `--line` | `#2A5A94` | `#93AAC4` | Rules between rows (decorative) |
-| `--band-gold` / `--band-ink` | `#F2C14E` / `#0B1F3A` | same | The moving bands, the send button, selection |
+| `--band-gold` / `--band-ink` | `#F2C14E` / `#0B1F3A` | same | The moving bands, the send and GitHub buttons, selection |
 
 All text passes WCAG AA (4.5:1) on its background in both themes, measured on the built page. Gold is never used for text on the light theme, where it would fail; there the accent is blue.
 
@@ -66,7 +66,7 @@ All text passes WCAG AA (4.5:1) on its background in both themes, measured on th
 
 - The hero band slides in 28s, the "Open to new roles" band in 34s. Both stop with `prefers-reduced-motion`.
 - When a section scrolls into view, its content slides in from the left, one piece after another, 0.08s apart, transform and opacity only.
-- **Hero to Work (parallax):** the hero is pinned (`position: sticky`) while Work slides up over it. As Work covers it, the portrait rises at half the scroll speed, the gold band at 0.3, the words at 0.1 while fading out (on phones the words rise at 0.6 and lead the portrait). Every layer rises slower than Work, so Work always hides the photo's cut bottom edge, and the band never climbs above the collar. `Hero.jsx` sets `--p` and `--lift` once per frame; only `translate` and `opacity` change. Every section after the hero has a solid background and sits above it.
+- **Hero to Work (parallax):** the hero is pinned (`position: sticky`) while Work slides up over it. As Work covers it, the portrait rises at half the scroll speed, the gold band at 0.3, the words at 0.1 while fading out (on phones the words rise at 0.6 and lead the portrait). Every layer rises slower than Work, so Work always hides the photo's cut bottom edge, and the band never climbs above the collar. `Hero.jsx` sets `--p` and `--lift` once per frame; only `translate` and `opacity` change. Under 960px the hero grows to fit its words and portrait; when that makes it taller than the window, it scrolls until its bottom edge meets the window's and pins there (`--hero-h`). Every section after the hero has a solid background and sits above it.
 - **Screens boot:** each project in Work reveals on its own as it scrolls in. Its screenshot unrolls from the top (`clip-path`, 0.9s), and the three phone screens rise and settle one after another, 0.14s apart.
 - **Theme flip:** the Dark mode / Light mode switch reveals the new theme through a circle growing from the button (View Transitions, 0.65s). Browsers without View Transitions just switch.
 - The axe-throw intro plays once per tab; it is skipped with `prefers-reduced-motion`.
@@ -79,6 +79,7 @@ All text passes WCAG AA (4.5:1) on its background in both themes, measured on th
 | Nav item | `--text-2`, no underline | Text color, underline | Outline | Section in view: text color, 2px gold underline, `aria-current` |
 | Theme switch | Sun icon in dark mode, moon in light mode (where a click takes you), 44px square, labelled for screen readers | Text color, the icon turns slightly | Outline | The new theme spreads in a circle from it |
 | Send button | Gold, navy text | Lighter gold | Outline | Sending: disabled, "Sending…" |
+| Hero GitHub button | Gold, navy text, GitHub mark, 48px tall | Lighter gold | Outline | Opens GitHub in a new tab |
 | Field | 2px `--field-line` border | | Outline | Left wrong: dashed border plus the browser's message |
 | Form | | | | Sent: thank-you note, form cleared. Failed: dashed note with a mailto link. Announced with `role="status"`. |
 
