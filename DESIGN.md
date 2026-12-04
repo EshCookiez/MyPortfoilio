@@ -17,7 +17,7 @@ So the page is **hero → work → about → contact**, and nothing sits between
 | Part | Background | What it holds |
 |---|---|---|
 | Header + hero | `--page` | Name, plain-word nav (Work, About, Contact, Resume), a sun or moon icon that switches the theme. "Hi, I'm JV.", the stack line (React \| Next.js \| … \| Full-Stack Web & Mobile Development), a short intro, a GitHub button, location and status, a gold band running "WEB · MOBILE · DESKTOP" and the cut-out portrait standing in front of it. Under 960px the portrait stands below the words instead of beside them. |
-| Work | `--surface-a` | Four projects in a 2×2 grid: picture, number, title, dates and role, a two-line blurb, four stack items, links. School and hackathon projects in one "Also built" line. |
+| Work | `--surface-a` | Five projects: four in a 2×2 grid, the fifth across the full width with its picture beside its words. Each has a picture, number, title, dates and role, a two-line blurb, four stack items, links. School and hackathon projects in one "Also built" line. |
 | About | `--page` | Experience (jobs, degree, certificates) and skills, side by side. |
 | Gold band | gold | "OPEN TO NEW ROLES", moving. |
 | Contact | `--surface-b` | "Let's build something.", email, LinkedIn, GitHub, resume, the form; the footer sits at the bottom of this part. |
@@ -61,6 +61,7 @@ All text passes WCAG AA (4.5:1) on its background in both themes, measured on th
 - `public/files/portrait-suit.webp`: the cut-out portrait, fully solid inside its outline. The hero band runs behind the chest, below the collar, so it never shows through the gap under the chin.
 - `public/work/*.jpg`: website screenshots at 1408 × 880.
 - `public/work/mobile-*.webp`: buyer-app screens with the phone's status and nav bars cropped off and agents' photos blurred. Use demo data, never real clients.
+- `public/work/fitquest-*.jpg`: FitQuest screens at 372 × 805, design renders of the 2026 redesign (sample data), not captures of the running app. Their alt text says so.
 
 ## Motion
 

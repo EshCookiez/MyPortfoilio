@@ -131,6 +131,21 @@
   color: var(--text);
 }
 
+/* An odd project out at the end (the fifth) runs the full width: its picture
+   in the left column, its words beside it. */
+@media (min-width: 761px) {
+  .work-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
+    align-items: center;
+  }
+  .work-item:last-child:nth-child(odd) .work-head {
+    margin-top: 0;
+  }
+}
+
 @media (max-width: 760px) {
   .work-grid {
     grid-template-columns: minmax(0, 1fr);

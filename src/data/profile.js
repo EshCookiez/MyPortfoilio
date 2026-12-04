@@ -121,6 +121,34 @@ export const featured = [
     note: 'Team school project',
     visual: { kind: 'browser', src: '/work/wanderways.jpg', alt: 'The WanderWays home page: “Wander far, wander free.”, with a flight search box over a lake, palm trees and a volcano' },
   },
+  {
+    id: 'fitquest',
+    title: 'FitQuest',
+    tagline: 'A fitness app that plays like a game',
+    blurb: 'An Android fitness app that plays like a game: streaks, XP, weekly challenges and an AI squat counter. I built the challenges and leaderboards, then redesigned the whole app in 2026.',
+    role: 'Android developer',
+    period: '2025, redesigned 2026',
+    summary:
+      'Workout streaks, XP and levels, weekly challenges, leaderboards, an exercise learning hub, quizzes, premade routines, and goals with progress charts.',
+    built: [
+      'Weekly challenges and leaderboards for players and groups.',
+      'An AI squat counter that tracks your pose with ML Kit and CameraX.',
+      'A premium dark redesign of every screen in 2026: the original charcoal and blue, Plus Jakarta Sans, green for success, gold for XP.',
+    ],
+    stack: ['Kotlin', 'Jetpack Compose', 'Firebase', 'ML Kit', 'Material 3', 'CameraX'],
+    links: [{ label: 'Code', href: 'https://github.com/Enriquez-EthanM/FitQuest', code: true }],
+    note: 'Team school project. The screens are design renders of the 2026 redesign.',
+    // Design renders of the redesign, not captures of the running app.
+    visual: {
+      kind: 'phones',
+      size: [372, 805],
+      screens: [
+        { src: '/work/fitquest-login.jpg', alt: 'FitQuest redesign: the login screen with the FitQuest logo' },
+        { src: '/work/fitquest-home.jpg', alt: 'FitQuest redesign: home screen with level, XP, streak and the weekly challenge' },
+        { src: '/work/fitquest-leaderboard.jpg', alt: 'FitQuest redesign: the weekly squat leaderboard' },
+      ],
+    },
+  },
 ];
 
 export const experience = [
@@ -185,12 +213,6 @@ export const moreProjects = [
     description: 'Collaborative notes with real-time updates and storage on Cardano.',
     tech: ['React', 'Firebase', 'Tailwind CSS', 'Cardano SDK'],
     code: 'https://github.com/Enriquez-EthanM/Notes-App--Munchkin',
-  },
-  {
-    title: 'FitQuest',
-    description: 'An Android fitness tracker for workouts, goals, routines and achievements.',
-    tech: ['Kotlin', 'Android SDK', 'Firebase'],
-    code: 'https://github.com/Enriquez-EthanM/FitQuest',
   },
   {
     title: 'PromptQuest',
