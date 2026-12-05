@@ -101,7 +101,7 @@ export const featured = [
       { label: 'Visit pickleplay.ph', href: 'https://www.pickleplay.ph' },
       { label: 'Code', href: 'https://github.com/jfibra/Pickleplay', code: true },
     ],
-    visual: { kind: 'browser', src: '/work/pickleplay.jpg', url: 'pickleplay.ph', alt: 'The Pickleplay home page: “Pickleplay Philippines” with a court search box' },
+    visual: { kind: 'browser', src: '/work/pickleplay.jpg', url: 'pickleplay.ph', alt: 'The Pickleplay home page: “Pickleplay Philippines” over an aerial view of a pickleball court, with a court search box' },
   },
   {
     id: 'wanderways',
