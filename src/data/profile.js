@@ -169,6 +169,26 @@ export const featured = [
     note: 'Team school project. The screenshot is the original 2025 design, run locally with sample data.',
     visual: { kind: 'browser', src: '/work/skyber.jpg', alt: 'The SKyber Projects page: community projects with their budgets and progress, under a blue header with the SKyber logo' },
   },
+  {
+    id: 'promptquest',
+    title: 'Under Pressure',
+    tagline: 'An underwater roguelite shooter',
+    blurb: 'An underwater shooter made for the Galactic Pulse hackathon: endless stages, upgrade drafts and boss fights. I added the sprites, the menu and the water currents, then reworked the gameplay, HUD and visuals in 2026.',
+    role: 'Game developer',
+    period: '2025, reworked 2026',
+    summary:
+      'A roguelite shooter in the browser: endless stages, upgrade card drafts with rarities, boss fights, a custom HUD, a sound toggle and a saved best score.',
+    built: [
+      'At the hackathon: the enemy, ship and boss sprites, the main menu, and the water currents.',
+      'In 2026: hold-to-fire controls, pause and mute, sound and music, particles and screen shake, and per-stage difficulty.',
+      'A new HUD (hull bar, power-ups, stage progress, boss health, score and best) and restyled draft, pause and game-over screens.',
+    ],
+    stack: ['JavaScript', 'HTML5 Canvas', 'Tailwind CSS', 'HTML & CSS'],
+    // The 2026 rework is in pull request #1 on the repo, not merged into main yet.
+    links: [{ label: 'Code', href: 'https://github.com/Japh11/PromptQuest--Galactic-Pulse-Hackathon-', code: true }],
+    note: 'Hackathon team project (repo: PromptQuest). The screenshot is the 2026 rework.',
+    visual: { kind: 'browser', src: '/work/promptquest.jpg', alt: 'Under Pressure gameplay: the red ship fires a triple shot up at enemies and sea mines on stage 6, with the hull bar, score and best score in the HUD' },
+  },
 ];
 
 export const experience = [
@@ -225,11 +245,5 @@ export const moreProjects = [
     description: 'Collaborative notes with real-time updates and storage on Cardano.',
     tech: ['React', 'Firebase', 'Tailwind CSS', 'Cardano SDK'],
     code: 'https://github.com/Enriquez-EthanM/Notes-App--Munchkin',
-  },
-  {
-    title: 'PromptQuest',
-    description: 'A browser game made for the Galactic Pulse Hackathon.',
-    tech: ['HTML', 'CSS', 'JavaScript'],
-    code: 'https://github.com/Japh11/PromptQuest--Galactic-Pulse-Hackathon-',
   },
 ];

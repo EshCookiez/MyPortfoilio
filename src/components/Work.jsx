@@ -27,7 +27,7 @@ const Work = () => (
     <div className="container">
       <p {...follow(0, 'eyebrow')}>Work</p>
       <h2 id="work-title" {...follow(1, 'section-title')}>
-        Six things I’ve built.
+        Seven things I’ve built.
       </h2>
 
       <div className="work-grid">
@@ -73,7 +73,7 @@ const Work = () => (
             {p.year && ` (${p.year})`}
           </span>
         ))}
-        . School and hackathon projects.
+        .
       </p>
     </div>
   </section>
