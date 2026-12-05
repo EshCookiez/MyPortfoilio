@@ -149,6 +149,26 @@ export const featured = [
       ],
     },
   },
+  {
+    id: 'skyber',
+    title: 'SKyber',
+    tagline: 'A website for the local youth council',
+    blurb: 'A website for the Sangguniang Kabataan, a barangay’s youth council: announcements, project budgets and progress, volunteering, scholarships and jobs. I built the web app and its sign-in.',
+    role: 'Web developer',
+    period: '2025',
+    summary:
+      'A digital governance platform for the Sangguniang Kabataan, on web and Android: announcements, open project budgets and progress, a volunteer hub, candidates, scholarships, job listings and the SK officials.',
+    built: [
+      'The web app in React and Mantine UI: announcements, projects, volunteer hub, candidates, scholarships, job listings and the SK officials page.',
+      'Sign-up and sign-in with Firebase Auth, checked by the Spring Boot API.',
+      'Adding, editing and removing announcements and projects, and the Docker setup that deploys the API.',
+    ],
+    stack: ['React', 'Mantine UI', 'Firebase', 'Spring Boot', 'Tailwind CSS', 'Vite', 'Docker', 'Kotlin'],
+    // The live site (skyber-coral.vercel.app) loads, but its backend is down, so its lists come up empty.
+    links: [{ label: 'Code', href: 'https://github.com/VinceKimlo/IT342-SKyber', code: true }],
+    note: 'Team school project. The screenshot is the original 2025 design, run locally with sample data.',
+    visual: { kind: 'browser', src: '/work/skyber.jpg', alt: 'The SKyber Projects page: community projects with their budgets and progress, under a blue header with the SKyber logo' },
+  },
 ];
 
 export const experience = [
@@ -200,14 +220,6 @@ export const skills = [
 ];
 
 export const moreProjects = [
-  {
-    title: 'SKyber',
-    description: 'A digital governance platform for the Sangguniang Kabataan, on web and Android.',
-    tech: ['React', 'Kotlin', 'Mantine UI', 'Tailwind CSS'],
-    code: 'https://github.com/VinceKimlo/IT342-SKyber',
-    demo: 'https://skyber-coral.vercel.app',
-    year: '2025',
-  },
   {
     title: 'Blockchain Notes',
     description: 'Collaborative notes with real-time updates and storage on Cardano.',
