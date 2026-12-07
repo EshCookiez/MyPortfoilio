@@ -189,6 +189,26 @@ export const featured = [
     note: 'Hackathon team project (repo: PromptQuest). The screenshot is the 2026 rework.',
     visual: { kind: 'browser', src: '/work/promptquest.jpg', alt: 'Under Pressure gameplay: the red ship fires a triple shot up at enemies and sea mines on stage 6, with the hull bar, score and best score in the HUD' },
   },
+  {
+    id: 'forgeit',
+    title: 'Forgeit',
+    tagline: 'Fantasy Blacksmith & Armory, a co-op Roblox game',
+    blurb: 'A co-op Roblox game: run a fantasy armory, forge weapons from ore and sell them to soldiers before they walk out. I’m building it, from the Luau code and co-op rooms to soldiers modelled in Blender.',
+    role: 'Game developer',
+    period: '2026, in development',
+    summary:
+      'Fantasy Blacksmith & Armory: 1 to 4 players share one shop. Soldiers walk in looking for one piece of gear; you melt ore, hammer it into shape, finish it and put it on show. Meet each coin quota to draw a Challenge Card.',
+    built: [
+      'The shop run: coin quotas with deadlines, Challenge Cards, and a crew vote on each map.',
+      'Co-op rooms for up to four: quick play, private and public rooms with codes, and invites.',
+      'Soldier models and the title screen’s anvil-strike animation, made in Blender.',
+    ],
+    stack: ['Roblox Studio', 'Luau', 'Rojo', 'Blender', 'Git'],
+    // Not public on Roblox yet (the place is unrated), and the repo is private, so no links.
+    links: [],
+    note: 'In development. The picture is the title screen, captured in Roblox Studio.',
+    visual: { kind: 'browser', src: '/work/forgeit.jpg', alt: 'The Forgeit title screen: “Fantasy Blacksmith & Armory” on a wooden sign over a red Play button, beside my avatar striking a glowing blade on an anvil' },
+  },
 ];
 
 export const experience = [

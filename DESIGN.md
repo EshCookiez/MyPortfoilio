@@ -17,7 +17,7 @@ So the page is **hero → work → about → contact**, and nothing sits between
 | Part | Background | What it holds |
 |---|---|---|
 | Header + hero | `--page` | Name, plain-word nav (Work, About, Contact, Resume), a sun or moon icon that switches the theme. "Hi, I'm JV.", the stack line (React \| Next.js \| … \| Full-Stack Web & Mobile Development), a short intro, a GitHub button, location and status, a gold band running "WEB · MOBILE · DESKTOP" and the cut-out portrait standing in front of it. Under 960px the portrait stands below the words instead of beside them. |
-| Work | `--surface-a` | Seven projects, two to a row; the seventh, the odd one out, runs the full width with its picture beside its words. Each has a picture, number, title, dates and role, a two-line blurb, four stack items, links. Smaller projects in one "Also built" line. |
+| Work | `--surface-a` | Eight projects, two to a row (an odd one out at the end would run the full width, its picture beside its words). Each has a picture, number, title, dates and role, a two-line blurb, four stack items, links. Smaller projects in one "Also built" line. |
 | About | `--page` | Experience (jobs, degree, certificates) and skills, side by side. |
 | Gold band | gold | "OPEN TO NEW ROLES", moving. |
 | Contact | `--surface-b` | "Let's build something.", email, LinkedIn, GitHub, resume, the form; the footer sits at the bottom of this part. |
@@ -59,7 +59,7 @@ All text passes WCAG AA (4.5:1) on its background in both themes, measured on th
 ## Pictures
 
 - `public/files/portrait-suit.webp`: the cut-out portrait, fully solid inside its outline. The hero band runs behind the chest, below the collar, so it never shows through the gap under the chin.
-- `public/work/*.jpg`: website screenshots at 1408 × 880. `skyber.jpg` is the original 2025 SKyber design, run locally with sample data because its live backend is down. `promptquest.jpg` is the 2026 rework of Under Pressure, from a pull request not yet merged.
+- `public/work/*.jpg`: website screenshots at 1408 × 880. `skyber.jpg` is the original 2025 SKyber design, run locally with sample data because its live backend is down. `promptquest.jpg` is the 2026 rework of Under Pressure, from a pull request not yet merged. `forgeit.jpg` is the Forgeit title screen, captured in Roblox Studio; the game isn't public yet, so its card has no links.
 - `public/work/mobile-*.webp`: buyer-app screens with the phone's status and nav bars cropped off and agents' photos blurred. Use demo data, never real clients.
 - `public/work/fitquest-*.jpg`: FitQuest screens at 372 × 805, design renders of the 2026 redesign (sample data), not captures of the running app. Their alt text says so.
 
