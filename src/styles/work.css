@@ -1,0 +1,162 @@
+/* All work */
+.page-head {
+  padding-block: var(--space-64) var(--space-48);
+}
+
+.filters {
+  padding-bottom: var(--space-32);
+}
+
+.all-work:has([value="web"]:checked) li:not([data-kind="web"]),
+.all-work:has([value="mobile"]:checked) li:not([data-kind="mobile"]),
+.all-work:has([value="games"]:checked) li:not([data-kind="games"]) {
+  display: none;
+}
+
+.work-row {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  padding-block: var(--space-24);
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.work-row > * {
+  padding-left: var(--gutter);
+}
+
+.work-row > :last-child {
+  padding-right: var(--gutter);
+}
+
+.work-row > :nth-child(2) > * {
+  display: block;
+}
+
+.work-row > :nth-child(2) > .text-label {
+  margin-top: var(--space-4);
+}
+
+.thumb {
+  display: block;
+}
+
+.thumb > span {
+  display: block;
+  width: 208px;
+  height: 130px;
+  overflow: hidden;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--time-fit) var(--ease-fit);
+}
+
+.thumb img.whole {
+  object-fit: contain;
+}
+
+/* An arrow says that a row leads somewhere. Where there is none, its place stays empty, so that the years line up. */
+.when {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-16);
+  white-space: nowrap;
+}
+
+div.work-row > .when::after {
+  content: "";
+  width: 20px;
+}
+
+/* 404 */
+.lost {
+  min-height: 660px;
+  padding-block: var(--space-64);
+}
+
+.lost .text-intro {
+  max-width: 430px;
+  margin-top: var(--space-16);
+}
+
+.lost .text-display {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+.lost img {
+  width: 134%;
+  max-width: none;
+  margin-left: -28%;
+}
+
+.off {
+  color: var(--quiet);
+}
+
+@container (max-width: 70rem) {
+  .work-row {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+
+  .work-row .text-heading {
+    font-size: var(--size-title);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+
+  .thumb > span {
+    width: 168px;
+    height: 105px;
+  }
+}
+
+@container (max-width: 53.75rem) {
+  .work-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    row-gap: var(--space-8);
+    padding-block: var(--space-20);
+  }
+
+  .work-row > :nth-child(2) {
+    padding-right: var(--gutter);
+  }
+
+  .work-row > :nth-child(n + 3) {
+    grid-column: 2;
+    justify-content: flex-start;
+    padding-right: var(--gutter);
+  }
+
+  .thumb {
+    grid-row: 1 / 4;
+  }
+
+  .thumb > span {
+    width: 104px;
+    height: 78px;
+  }
+
+  .page-head {
+    padding-block: var(--space-48) var(--space-32);
+  }
+
+  .lost img {
+    width: 112%;
+    margin-left: -6%;
+  }
+
+  /* It may wrap, for people who need more space between letters. At its own size it never has to. */
+  .lost .text-display {
+    font-size: min(var(--size-display), 14.2cqw);
+    white-space: normal;
+  }
+}

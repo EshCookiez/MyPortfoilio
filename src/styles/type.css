@@ -1,0 +1,93 @@
+.text-hero,
+.text-display,
+.text-section,
+.text-heading,
+.text-title {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.text-hero {
+  font-size: var(--size-hero);
+  line-height: 0.93;
+  letter-spacing: -0.055em;
+  margin-left: -0.035em;
+}
+
+.text-display {
+  font-size: var(--size-display);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  margin-left: -0.035em;
+}
+
+.text-section {
+  font-size: var(--size-section);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.text-heading {
+  font-size: var(--size-heading);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.text-title {
+  font-size: var(--size-title);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.text-lead {
+  font-size: var(--size-lead);
+  line-height: 1.45;
+  max-width: 760px;
+  text-wrap: pretty;
+}
+
+.text-intro {
+  font-size: var(--size-intro);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.text-body {
+  font-size: var(--size-body);
+  line-height: 1.53;
+  text-wrap: pretty;
+}
+
+.text-button {
+  font-size: var(--size-button);
+  line-height: 1.34;
+  font-weight: 500;
+}
+
+.text-label {
+  font-family: var(--font-mono);
+  font-size: var(--size-label);
+  line-height: 1.54;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.quiet {
+  color: var(--quiet);
+}
+
+.blue {
+  color: var(--blue);
+}
+
+.strong {
+  font-weight: 500;
+}
+
+.plain {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--size-small);
+}

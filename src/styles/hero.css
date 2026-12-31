@@ -1,0 +1,224 @@
+.hero::before {
+  content: "";
+  position: absolute;
+  left: calc(100% / 3);
+  top: 0;
+  width: 1px;
+  height: var(--space-20);
+  background: var(--line);
+}
+
+.hero {
+  position: relative;
+  min-height: min(640px, 44.5cqw);
+  padding: var(--space-64) var(--gutter);
+}
+
+/* Words */
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-16);
+}
+
+.hero .text-hero {
+  margin-top: var(--space-32);
+}
+
+.hero-name {
+  margin-top: var(--space-32);
+  font-size: var(--size-lead);
+  line-height: 1.34;
+}
+
+.hero-line {
+  max-width: min(460px, 34cqw);
+  margin-top: var(--space-4);
+  color: var(--quiet);
+}
+
+.hero .line-up {
+  margin-top: var(--space-32);
+}
+
+/* Artwork */
+.art {
+  position: absolute;
+  z-index: 1;
+  max-width: none;
+  pointer-events: none;
+}
+
+.art.ribbon {
+  left: min(604px, 41.9cqw);
+  bottom: min(26px, 1.8cqw);
+  width: min(716px, 49.7cqw);
+}
+
+/* The live ribbon lies over its picture and takes its place */
+.ribbon {
+  isolation: isolate;
+}
+
+.ribbon img,
+.ribbon canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: opacity var(--time-state) linear;
+}
+
+.ribbon canvas {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: plus-lighter;
+}
+
+.ribbon:not([data-live]) canvas,
+.ribbon[data-live] img {
+  opacity: 0;
+}
+
+/* Paper gets the picture: a browser prints a live canvas empty */
+@media print {
+  .ribbon canvas {
+    display: none;
+  }
+
+  .ribbon[data-live] img {
+    opacity: 1;
+    transition: none;
+  }
+}
+
+.art.portrait {
+  left: min(574px, 39.8cqw);
+  bottom: -2px;
+  width: min(700px, 48.6cqw);
+}
+
+/* Here you take hold of the ribbon, and turn it (components/home/depth.ts). The words stay free, so that you can select them. */
+.reach {
+  display: none;
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 0 min(690px, 48cqw);
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reach {
+    display: block;
+  }
+}
+
+.ribbon[data-live] ~ .reach {
+  cursor: grab;
+}
+
+.ribbon[data-live] ~ .reach[data-held] {
+  cursor: grabbing;
+}
+
+/* Small squares, and the place */
+.pixels {
+  position: absolute;
+  z-index: 1;
+  left: min(1196px, 83cqw);
+  top: 88px;
+  width: 14px;
+  height: 14px;
+  background: var(--line);
+  opacity: 0.55;
+  box-shadow: 27px 0 0 -1px var(--line), -27px 40px 0 -1px var(--line), -54px 67px 0 -1px var(--line);
+}
+
+.pixels::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 54px;
+  width: 14px;
+  height: 14px;
+  background: var(--blue);
+}
+
+.place {
+  position: absolute;
+  z-index: 2;
+  right: var(--gutter);
+  top: min(340px, 23.6cqw);
+  padding-top: var(--space-12);
+}
+
+.place::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 14px;
+  height: 2px;
+  background: var(--ink);
+}
+
+@container (max-width: 81.25rem) {
+  .place {
+    display: none;
+  }
+}
+
+@container (max-width: 46rem) {
+  .hero::before {
+    display: none;
+  }
+
+  /* The portrait is as wide as the page, but never higher than the window. */
+  .hero {
+    --art: min(108cqw, max(20rem, 100svh - var(--header) - var(--space-32)));
+    padding-block: var(--space-48) var(--art);
+  }
+
+  .hero .text-hero {
+    margin-top: var(--space-24);
+    font-size: var(--size-hero-phone);
+  }
+
+  .hero-line {
+    max-width: 560px;
+  }
+
+  .art.ribbon {
+    --wide: calc(var(--art) * 1.037);
+    left: calc((100cqw - var(--wide)) / 2 - 3cqw);
+    bottom: 1cqw;
+    width: var(--wide);
+  }
+
+  .reach {
+    inset: auto 0 0;
+    height: var(--art);
+  }
+
+  .art.portrait {
+    left: calc((100cqw - var(--art)) / 2 + 1cqw);
+    bottom: -1px;
+    width: var(--art);
+  }
+}
+
+/* A phone held sideways: less air, and more to see */
+@media screen and (max-height: 30rem) {
+  .hero {
+    padding-top: var(--space-32);
+  }
+}

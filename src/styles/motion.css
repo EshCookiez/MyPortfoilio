@@ -1,0 +1,577 @@
+/* How the site moves. One idea: everything opens. Each thing plays by itself as soon as you see it, from beginning to end,
+   and then it stays open. Scrolling only brings you there. What it opens to is there from the first moment: an app is already
+   on its screen. Blue is the color of a thing here, and never a light that shines on something else.
+   This file says what each thing does, and for how long. When it starts is up to lib/opening.ts: what you can't see yet waits.
+   Paper, and people who asked for less motion, get the page with everything open. The objects in 3D are in components/acts. */
+
+/* How much of a bar in the chart is there. A registered number, so that it can change bit by bit. */
+@property --grown {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+/* A title that stands up is a box of its own. Without motion too, or its lines would break at other words. */
+.opens,
+.project-top h3 > a {
+  display: inline-block;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Arrive: once, when the home page opens */
+  .art.portrait {
+    animation: rise var(--time-hero) var(--ease-fit);
+  }
+
+  .art.ribbon {
+    animation: turn 1600ms var(--ease-fit);
+  }
+
+  /* A title stands up from the line it is written on, like the lid of a laptop. It tips over a little, and settles. */
+  .opens,
+  .project-top h3 > a,
+  .act h3 {
+    transform-origin: 50% 90%;
+    animation: open 900ms both;
+  }
+
+  /* The questions of the form stand up with the boxes you write in, and what you can choose stands up one by one.
+     Not all of it together: the upper edge of something that tall swings so far that you miss what you press. */
+  .form legend,
+  .choice,
+  .field label {
+    transform-origin: 50% 100%;
+    animation: open 900ms both;
+  }
+
+  /* A row hangs from the line above it, and swings until it rests. */
+  .habit,
+  .list > *,
+  .ways > p,
+  .marks > *,
+  .who > *,
+  .challenge > *,
+  .table tbody tr,
+  .work-row > :not(.thumb),
+  .footer .frame {
+    transform-origin: 50% 0;
+    animation: hang 1100ms both;
+  }
+
+  .table tbody tr {
+    animation-delay: calc(var(--turn) * 90ms);
+  }
+
+  /* The words you came to read darken, one after the other (components/Read.tsx). */
+  .read > span {
+    animation: read 500ms linear calc(var(--at) * 1400ms) both;
+  }
+
+  /* Gray is what you have. Blue is the part I add. The last word of the headline does the same: then it works. */
+  .turns-blue {
+    animation: turn-blue 700ms linear 700ms both;
+  }
+
+  .marks.mine > *::before,
+  .mark.mine::before {
+    animation: switch-over 600ms linear 600ms both;
+  }
+
+  /* Selected work: the screens in a picture stand up, one after the other, and the blue thing drops in last. */
+  .scene > .stands {
+    transform-origin: var(--hinge);
+    animation: stand 1100ms calc(var(--turn) * 200ms) both;
+  }
+
+  .scene > .lights {
+    animation: come 500ms linear 800ms both;
+  }
+
+  .scene > .lights.late {
+    animation-delay: 1600ms;
+  }
+
+  .scene > .drops {
+    animation: drop 1000ms 1000ms both;
+  }
+
+  /* Phones are folded, with their back to you. They swing around and flip open. */
+  .folds {
+    perspective: 1400px;
+    animation: swing 1500ms var(--ease-fit) calc(var(--turn) * 220ms) both;
+  }
+
+  /* Only the lower half, until the phone is open. Then the picture is whole, without a line across it. */
+  .folds > .edge {
+    animation: unfold 1300ms step-end calc(var(--turn) * 220ms) both;
+  }
+
+  .lid {
+    display: block;
+    position: absolute;
+    inset: 0;
+    animation: flip 1300ms calc(var(--turn) * 220ms) both;
+  }
+
+  /* Its two sides change places at the moment you see it from the edge. A browser can hide the far side too, but not each one does.
+     Once the phone is open, the picture below is whole, and the lid is gone. */
+  .lid > * {
+    visibility: hidden;
+  }
+
+  .lid > .edge {
+    clip-path: inset(0 0 50% 0);
+    animation: front 1300ms step-end calc(var(--turn) * 220ms) both;
+  }
+
+  /* A hair larger than the front, or the front shows as a dashed line around it. */
+  .back {
+    position: absolute;
+    inset: -1.5px -1.5px calc(50% - 1.5px);
+    border-radius: 0 0 var(--radius-phone) var(--radius-phone);
+    background:
+      linear-gradient(103deg, transparent 47%, var(--blue) 47.3% 52.7%, transparent 53%) 50% 62% / 64px 74px no-repeat,
+      var(--lens) 30px 26px / 50px 50px no-repeat,
+      var(--lens) 78px 26px / 50px 50px no-repeat,
+      linear-gradient(160deg, #f4f4f8, #d2d2d9);
+    --lens: radial-gradient(circle, #4a4a4e 3px, #141416 5px 15px, #9a9a9f 16px 18px, transparent 18.5px);
+    transform: scaleY(-1);
+    animation: back 1300ms step-end calc(var(--turn) * 220ms) both;
+  }
+
+  /* The bars of the chart grow: first how it was, then how it is. */
+  .bar i {
+    animation: grow 900ms var(--ease-fit) both;
+  }
+
+  .bar.after i {
+    animation-delay: 350ms;
+  }
+
+  /* On All work, each picture stands up in its line. */
+  .thumb > span {
+    perspective: 600px;
+  }
+
+  .thumb img {
+    transform-origin: 50% 100%;
+    animation: lift 1000ms both;
+  }
+
+  /* Something tall comes down from its upper edge, because you see that first. You see it from far away: up close,
+     its lower end would swing so far that you miss the button there. */
+  .panel {
+    transform-origin: 50% 0;
+    animation: lower 1000ms both;
+  }
+
+  /* The Lab is dark. It opens as wide as the page, and the pictures of the games open from a line. So does the screen of the website builder. */
+  .site [data-theme="dark"] {
+    animation: widen 1000ms var(--ease-fit) both;
+  }
+
+  :is(.lab-item, .screen) .shot img {
+    animation: from-a-line 900ms linear 200ms both;
+  }
+
+  /* How far you are: the line on the left of the page fills up. The only thing that goes along with the scroll. */
+  @supports (animation-timeline: scroll()) {
+    .header-in::after {
+      content: "";
+      position: absolute;
+      left: -1px;
+      top: 0;
+      width: 1px;
+      height: 100dvh;
+      background: var(--blue);
+      transform-origin: 0 0;
+      pointer-events: none;
+      animation: fill linear both;
+      animation-timeline: scroll();
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(9%);
+  }
+}
+
+/* It comes in over the head. The other way round it would shine through the lower end of the portrait, which is half transparent. */
+@keyframes turn {
+  from {
+    transform: rotate(48deg) scale(0.66);
+  }
+}
+
+@keyframes fill {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* What waits is invisible, but not folded yet. So it keeps its place, for lib/opening.ts, the keyboard and a screen reader. */
+@keyframes open {
+  from {
+    opacity: 0;
+    animation-timing-function: step-end;
+  }
+
+  0.1% {
+    transform: perspective(700px) rotateX(86deg);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.3, 0.2, 0.4, 1);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  55% {
+    transform: perspective(700px) rotateX(-14deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  80% {
+    transform: perspective(700px) rotateX(5deg);
+    animation-timing-function: ease-in-out;
+  }
+}
+
+@keyframes hang {
+  from {
+    opacity: 0;
+    animation-timing-function: step-end;
+  }
+
+  0.1% {
+    transform: perspective(900px) rotateX(-86deg);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.4, 0.1, 0.5, 1);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  42% {
+    transform: perspective(900px) rotateX(22deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  66% {
+    transform: perspective(900px) rotateX(-11deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  86% {
+    transform: perspective(900px) rotateX(4deg);
+    animation-timing-function: ease-in-out;
+  }
+}
+
+@keyframes read {
+  from {
+    color: var(--quiet);
+  }
+}
+
+@keyframes turn-blue {
+  from {
+    color: var(--quiet);
+  }
+}
+
+@keyframes switch-over {
+  0% {
+    background: var(--team);
+    transform: perspective(60px) rotateY(-180deg);
+  }
+
+  50% {
+    background: var(--team);
+  }
+
+  50.1% {
+    background: var(--blue);
+  }
+
+  100% {
+    transform: perspective(60px) rotateY(0deg);
+  }
+}
+
+@keyframes stand {
+  from {
+    transform: rotate3d(var(--along), var(--down), 0, 84deg);
+    animation-timing-function: cubic-bezier(0.4, 0.1, 0.4, 1);
+  }
+
+  65% {
+    transform: rotate3d(var(--along), var(--down), 0, -7deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  85% {
+    transform: rotate3d(var(--along), var(--down), 0, 2deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  to {
+    transform: rotate3d(var(--along), var(--down), 0, 0deg);
+  }
+}
+
+@keyframes swing {
+  from {
+    transform: perspective(1400px) rotateY(-38deg) rotateX(12deg);
+  }
+}
+
+@keyframes front {
+  38.6% {
+    visibility: visible;
+  }
+}
+
+@keyframes back {
+  from {
+    visibility: visible;
+  }
+
+  38.6% {
+    visibility: hidden;
+  }
+}
+
+/* It snaps open, and springs back a little. After 38.6% of the time it is upright. */
+@keyframes flip {
+  from {
+    transform: rotateX(-179deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.5, 1);
+  }
+
+  72% {
+    transform: rotateX(0deg);
+    animation-timing-function: ease-out;
+  }
+
+  84% {
+    transform: rotateX(-10deg);
+    animation-timing-function: ease-in;
+  }
+
+  to {
+    transform: rotateX(0deg);
+  }
+}
+
+@keyframes unfold {
+  from {
+    clip-path: inset(50% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes grow {
+  from {
+    --grown: 0;
+  }
+}
+
+@keyframes lift {
+  from {
+    transform: perspective(1200px) rotateX(80deg);
+    animation-timing-function: cubic-bezier(0.3, 0.2, 0.4, 1);
+  }
+
+  60% {
+    transform: perspective(1200px) rotateX(-8deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  82% {
+    transform: perspective(1200px) rotateX(3deg);
+    animation-timing-function: ease-in-out;
+  }
+}
+
+@keyframes lower {
+  from {
+    opacity: 0;
+    animation-timing-function: step-end;
+  }
+
+  0.1% {
+    transform: perspective(4800px) rotateX(-84deg);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.3, 0.2, 0.4, 1);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  60% {
+    transform: perspective(4800px) rotateX(6deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  82% {
+    transform: perspective(4800px) rotateX(-2deg);
+    animation-timing-function: ease-in-out;
+  }
+}
+
+@keyframes come {
+  from {
+    opacity: 0;
+  }
+}
+
+/* It falls, and bounces twice. */
+@keyframes drop {
+  from {
+    transform: translateY(-110%) rotate(-24deg);
+    animation-timing-function: ease-in;
+  }
+
+  48% {
+    transform: translateY(0) rotate(0deg);
+    animation-timing-function: ease-out;
+  }
+
+  64% {
+    transform: translateY(-9%) rotate(4deg);
+    animation-timing-function: ease-in;
+  }
+
+  80% {
+    transform: translateY(0) rotate(0deg);
+    animation-timing-function: ease-out;
+  }
+
+  90% {
+    transform: translateY(-2%) rotate(-1deg);
+    animation-timing-function: ease-in;
+  }
+}
+
+@keyframes widen {
+  from {
+    clip-path: inset(0 6cqw round 32px);
+  }
+
+  to {
+    clip-path: inset(0 0 round 0);
+  }
+}
+
+/* First a line across, and then the picture opens from it. */
+@keyframes from-a-line {
+  0% {
+    clip-path: inset(49.7% 46%);
+  }
+
+  35% {
+    clip-path: inset(49.7% 0);
+  }
+
+  100% {
+    clip-path: inset(0);
+  }
+}
+
+/* Open: a project's picture grows into the top of its case study (components/Grows.tsx).
+   The rest of the page changes with it. The header stays on top, and clicks go through to the new page. */
+.header {
+  view-transition-name: header;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--time-swap);
+  animation-timing-function: var(--ease-fit);
+}
+
+/* The second picture is there from the start, and the first one fades away on top of it. */
+::view-transition-old(.open),
+::view-transition-new(.open) {
+  height: 100%;
+  overflow: clip;
+  object-fit: cover;
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(.open) {
+  z-index: 1;
+  animation: fade-away calc(var(--time-swap) / 3) linear both;
+}
+
+@keyframes fade-away {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Firefox holds on to something you can see, so that you keep your place when the page changes above it.
+   If it held on to one of these, the page would scroll along with every move. */
+.art,
+.stage,
+.scene,
+.opens,
+.habit,
+.list > *,
+.ways > p,
+.marks > *,
+.who > *,
+.challenge > *,
+.work-row > *,
+.table tr,
+.project-top a,
+.form > *,
+.field label,
+.choices,
+.footer .frame,
+.folds,
+.lid,
+.panel,
+.bracket,
+.button,
+.shot img,
+.thumb img {
+  overflow-anchor: none;
+}
+
+/* Less motion, for people who ask for it */
+@media (prefers-reduced-motion: reduce) {
+  .site *,
+  .site ::before,
+  .site ::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+  }
+
+  .site :is(.arrow, .button, .bracket, .cookie, .scene, .shot img, .thumb img) {
+    transform: none !important;
+  }
+
+  .site :is(.art, .portrait, .button, .bracket) {
+    translate: none !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

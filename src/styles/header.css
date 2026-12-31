@@ -1,0 +1,216 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--line);
+  background: var(--page);
+}
+
+.header[data-top="true"] {
+  z-index: 0;
+  background: transparent;
+}
+
+.header-in {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  height: var(--header);
+}
+
+.header-in > * {
+  padding-inline: var(--gutter);
+}
+
+/* Logo: a cookie that rolls a little when you point at it. A wheel of this size turns 16 degrees on 6 pixels. */
+.logo {
+  place-self: center start;
+  margin-inline: var(--gutter);
+  padding: 0;
+}
+
+.cookie {
+  display: block;
+  /* With much larger text it stops at the height of the header. */
+  --size: min(var(--size-logo), var(--header) - 4px);
+  width: var(--size);
+  height: var(--size);
+  transition: transform var(--time-swap) var(--ease-fit);
+}
+
+.cookie > svg {
+  display: block;
+}
+
+@media (hover: hover) {
+  .logo:hover .cookie {
+    transform: translateX(6px) rotate(16deg);
+  }
+}
+
+/* Links and the status line */
+.header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+  border-left: 1px solid var(--line);
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-32);
+  height: 100%;
+}
+
+.nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.nav a:is([aria-current="true"], [aria-current="page"])::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--blue);
+}
+
+.open-to {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-12);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.open-to::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-dot);
+  background: var(--blue);
+}
+
+/* The menu on small screens */
+.menu-button {
+  display: none;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 var(--gutter);
+  border: 0;
+  background: none;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.header:not(:has(.menu:popover-open)) .when-open,
+.header:has(.menu:popover-open) .when-closed {
+  display: none;
+}
+
+/* A popover stands above the page, right under the header. If the window is low, it scrolls by itself. */
+.menu {
+  inset: var(--header) 0 auto;
+  width: auto;
+  max-height: calc(100dvh - var(--header));
+  margin: 0;
+  border: solid var(--line);
+  border-width: 1px 0;
+  background: var(--page);
+  color: inherit;
+  padding: var(--space-8) calc(var(--frame-margin) + var(--gutter)) var(--space-24);
+}
+
+.menu a {
+  display: flex;
+  align-items: center;
+  min-height: var(--row);
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.menu .open-to {
+  margin-top: var(--space-24);
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--line);
+  color: var(--quiet);
+}
+
+.footer .frame {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8) var(--space-32);
+  padding: var(--space-24) var(--gutter);
+}
+
+/* Browsers from before 2024 don't know popovers, like those on iPhones that stop at iOS 16. The button shows once old-menu.ts is there. */
+@supports not selector(:popover-open) {
+  .menu {
+    position: fixed;
+    overflow: auto;
+  }
+
+  .menu:not([data-open]),
+  .menu-button:not([aria-expanded]),
+  .menu-button[aria-expanded="false"] .when-open,
+  .menu-button[aria-expanded="true"] .when-closed {
+    display: none !important;
+  }
+}
+
+@container (width > 46rem) {
+  .menu {
+    display: none;
+  }
+}
+
+@container (max-width: 81.25rem) {
+  .header-nav .open-to {
+    display: none;
+  }
+}
+
+@container (max-width: 46rem) {
+  .header-in {
+    grid-template-columns: 1fr auto;
+  }
+
+  .header-nav {
+    display: none !important;
+  }
+
+  .menu-button {
+    display: inline-flex;
+  }
+
+  .header[data-top="true"] {
+    z-index: 10;
+    background: var(--page);
+  }
+}
+
+/* In a low window, like a phone held sideways, every line counts. */
+@media screen and (max-height: 30rem) {
+  :root {
+    --header: 56px;
+  }
+}
+
+/* So low that the header would cover a third of it, as with a zoom of 400%: there it scrolls away with the page. */
+@media screen and (max-height: 18rem) {
+  .header {
+    position: relative;
+  }
+
+  html {
+    scroll-padding-top: 0;
+  }
+}

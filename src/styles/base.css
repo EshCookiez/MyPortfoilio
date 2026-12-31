@@ -1,0 +1,157 @@
+/* The page */
+body {
+  margin: 0;
+  background: var(--page);
+}
+
+.site {
+  container-type: inline-size;
+  overflow-x: clip;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--size-body);
+  line-height: 1.53;
+}
+
+.site > * {
+  --gutter: var(--space-32);
+}
+
+/* A short page, like the 404, still fills the window. */
+.site:has(> main) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.site > main {
+  flex: 1 0 auto;
+}
+
+.site > main:has(> .frame:only-child) {
+  display: flex;
+  flex-direction: column;
+}
+
+.site > main > .frame:only-child {
+  flex: 1 0 auto;
+}
+
+.frame:has(> .lost) {
+  display: grid;
+  align-items: center;
+}
+
+/* A quiet start for every element */
+.site *,
+.site ::before,
+.site ::after {
+  box-sizing: border-box;
+}
+
+:where(.site) :where(h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset, legend) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+}
+
+:where(.site) :where(ul, ol) {
+  list-style: none;
+}
+
+:where(.site) :where(img, svg) {
+  display: block;
+}
+
+/* The width and height in the HTML only reserve the space. */
+:where(.site) :where(img) {
+  height: auto;
+}
+
+/* A <picture> only chooses a file. Its <img> is what the layout sees. */
+.site picture {
+  display: contents;
+}
+
+/* Otherwise each one takes a cell of its own in a grid. */
+picture > source {
+  display: none;
+}
+
+:where(.site) :where(strong) {
+  font-weight: 600;
+}
+
+:where(.site) :where(button, input, textarea) {
+  font: inherit;
+  color: inherit;
+  border-radius: 0;
+}
+
+:where(.site) :where(a) {
+  color: inherit;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+  transition: color var(--time-state) var(--ease-fit);
+}
+
+:where(.site) :where(:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.site [data-theme] {
+  background: var(--page);
+  color: var(--ink);
+}
+
+/* The first stop for the Tab key */
+.skip {
+  display: flex;
+  align-items: center;
+  min-height: var(--control);
+  position: absolute;
+  left: var(--space-8);
+  top: var(--space-8);
+  z-index: 20;
+  transform: translateY(-200%);
+  padding: var(--space-12) var(--space-20);
+  background: var(--action);
+  color: var(--on-action);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+/* Only for screen readers */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Headings take the focus after a jump. They can't be pressed, so they get no ring. */
+.site [tabindex="-1"]:focus {
+  outline: 0;
+}
+
+@container (max-width: 46rem) {
+  .site > * {
+    --gutter: var(--space-20);
+  }
+}
+
+/* A tablet held upright: the columns of a large page, with a little less air around them. */
+@container (46rem < width <= 53.75rem) {
+  .site > * {
+    --gutter: var(--space-24);
+    --size-heading: 1.75rem;
+  }
+}

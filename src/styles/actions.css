@@ -1,0 +1,233 @@
+/* Arrow */
+.arrow {
+  flex: none;
+  width: 26px;
+  height: 14px;
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2;
+  transition: transform var(--time-state) var(--ease-fit);
+}
+
+.arrow.short {
+  width: 20px;
+  height: 11px;
+}
+
+.arrow.long {
+  width: 56px;
+  height: 30px;
+}
+
+/* It leads to another site. Not a transform, because those are off for people who asked for less motion. */
+.arrow.out {
+  rotate: -45deg;
+}
+
+/* Solid button: the one main action */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-16);
+  min-height: var(--control);
+  padding: var(--space-12) var(--space-24);
+  border: 1px solid transparent;
+  background: var(--action);
+  color: var(--on-action);
+  font-family: var(--font-sans);
+  font-size: var(--size-button);
+  line-height: 1.34;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--time-state) var(--ease-fit), transform var(--time-press) var(--ease-fit), translate var(--time-state) var(--ease-fit);
+}
+
+.button .arrow {
+  stroke: currentColor;
+}
+
+.button.wide {
+  width: 100%;
+  justify-content: space-between;
+}
+
+/* In a card, beside the way to its page */
+.button.small {
+  gap: var(--space-12);
+  min-height: var(--tap);
+  padding: var(--space-8) var(--space-16);
+  font-size: var(--size-body);
+}
+
+.button[aria-busy="true"] {
+  cursor: progress;
+}
+
+.button[aria-busy="true"] .arrow {
+  visibility: hidden;
+}
+
+/* Two labels in one place, so the button keeps its width while it sends */
+.either {
+  display: inline-grid;
+  text-align: left;
+}
+
+.either > * {
+  grid-area: 1 / 1;
+}
+
+[aria-busy="true"] > .either > :first-child,
+:not([aria-busy="true"]) > .either > :last-child {
+  visibility: hidden;
+}
+
+/* Bracket button: the way on */
+.bracket {
+  --c: linear-gradient(currentColor, currentColor);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-20);
+  min-height: var(--control);
+  padding: var(--space-12) var(--space-32);
+  border: 1px solid transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--size-bracket);
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--c) 0 0 / 12px 2px, var(--c) 0 0 / 2px 12px, var(--c) 100% 100% / 12px 2px, var(--c) 100% 100% / 2px 12px, var(--c) 100% 0 / 12px 2px, var(--c) 100% 0 / 2px 12px, var(--c) 0 100% / 12px 2px, var(--c) 0 100% / 2px 12px;
+  background-origin: border-box;
+  background-repeat: no-repeat;
+  transition: background-size var(--time-state) var(--ease-fit), color var(--time-state) var(--ease-fit), transform var(--time-press) var(--ease-fit),
+    translate var(--time-state) var(--ease-fit);
+}
+
+/* Links */
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+
+.go {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  min-height: var(--tap);
+  padding-block: var(--space-8);
+  text-decoration: none;
+}
+
+.go.inline {
+  display: inline-flex;
+  justify-content: flex-start;
+  font-weight: 500;
+}
+
+/* Choices: real radio buttons under a frame */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+}
+
+.choice {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice > span {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control);
+  padding: var(--space-12) var(--space-20);
+  border: 1px solid var(--ink);
+  font-size: var(--size-button);
+  line-height: 1.34;
+  font-weight: 500;
+  transition: background-color var(--time-state) var(--ease-fit), border-color var(--time-state) var(--ease-fit), color var(--time-state) var(--ease-fit);
+}
+
+.choice input:checked + span {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--on-action);
+}
+
+.choice input:focus-visible + span {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* Hover, only where there is a pointer */
+@media (hover: hover) {
+  :where(.site) :where(a:hover) {
+    color: var(--blue);
+  }
+
+  .button:hover {
+    background: var(--action-hover);
+    color: var(--on-action);
+  }
+
+  .bracket:hover {
+    color: var(--ink);
+    background-size: 100% 2px, 2px 100%, 100% 2px, 2px 100%, 12px 2px, 2px 12px, 12px 2px, 2px 12px;
+  }
+
+  .button:hover .arrow,
+  .bracket:hover .arrow,
+  .go:hover .arrow,
+  .next:hover .arrow,
+  a.work-row:hover .arrow {
+    transform: translateX(4px);
+  }
+
+  .choice:hover input:not(:checked) + span {
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  .shot.moves:hover .scene,
+  .project:has(h3 a:hover) .scene,
+  a.work-row:hover .thumb img {
+    transform: scale(1.03);
+  }
+}
+
+/* Pressed */
+.button:active,
+.bracket:active {
+  transform: translateY(2px);
+}
+
+@container (max-width: 53.75rem) {
+  .bracket {
+    gap: var(--space-16);
+    padding-inline: var(--space-24);
+  }
+
+  .button.wide {
+    gap: var(--space-12);
+    padding-inline: var(--space-16);
+  }
+}

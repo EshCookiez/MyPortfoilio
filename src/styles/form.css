@@ -1,0 +1,169 @@
+/* The contact form: small, with boxes you recognize as boxes */
+.form {
+  display: grid;
+  align-content: start;
+}
+
+.form fieldset {
+  min-width: 0;
+  margin-bottom: var(--space-20);
+}
+
+.form legend,
+.field .strong {
+  display: block;
+  margin-bottom: var(--space-8);
+}
+
+.form .choices {
+  gap: var(--space-8);
+}
+
+.form .choice > span {
+  min-height: var(--tap);
+  padding: var(--space-8) 14px;
+  border-color: var(--team);
+  background: var(--field);
+  font-size: var(--size-body);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 0 var(--space-20);
+}
+
+.field label {
+  display: block;
+}
+
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-8) 14px;
+  caret-color: var(--blue);
+  border: 1px solid var(--team);
+  background: var(--field);
+  font-size: var(--size-button);
+  line-height: 1.5;
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  transition: box-shadow var(--time-state) var(--ease-fit), border-color var(--time-state) var(--ease-fit);
+}
+
+/* It grows with the message, where the browser can do that. Everywhere else you can pull it. */
+.field textarea {
+  min-height: calc(4.5em + 2 * var(--space-8) + 2px);
+  max-height: 20em;
+  resize: vertical;
+  field-sizing: content;
+}
+
+/* An example, and no answer. Firefox would make it paler than this. */
+.field ::placeholder {
+  color: var(--quiet);
+  opacity: 1;
+}
+
+.field input:hover,
+.field textarea:hover {
+  border-color: var(--blue);
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px var(--blue);
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--error);
+  box-shadow: 0 0 0 1px var(--error);
+}
+
+/* The room for a remark is always there. While it is empty, it is the space between two questions. */
+.message {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  min-height: 24px;
+  padding-top: 1px;
+  font-size: var(--size-small);
+  line-height: 1.47;
+}
+
+.message.bad {
+  color: var(--error);
+}
+
+.message svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.form-end {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-12) var(--space-20);
+}
+
+/* How it went takes the place of the line that was there. */
+.form-end > p {
+  grid-area: 1 / 2;
+  font-size: var(--size-small);
+  overflow-wrap: anywhere;
+}
+
+/* Beside the address */
+.copy {
+  min-width: 74px;
+  min-height: var(--tap);
+  padding: 0 var(--space-12);
+  border: 1px solid var(--line);
+  background: none;
+  font-size: var(--size-small);
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--time-state) var(--ease-fit), color var(--time-state) var(--ease-fit);
+}
+
+/* It needs a script. */
+.copy.waits {
+  visibility: hidden;
+}
+
+@media (scripting: none) {
+  .copy {
+    display: none;
+  }
+}
+
+@media (hover: hover) {
+  .copy:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+}
+
+.footer a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@container (max-width: 46rem) {
+  .form-end {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-end > p {
+    grid-area: 2 / 1;
+  }
+}

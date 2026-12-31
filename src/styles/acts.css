@@ -1,0 +1,234 @@
+/* Objects that open by themselves as soon as you see them (components/acts). The stage is the place where the object stands. */
+.act {
+  position: relative;
+}
+
+.hold {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+
+.act:nth-of-type(even) > .hold {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.act:nth-of-type(even) .act-words {
+  order: 1;
+}
+
+.act-words {
+  position: relative;
+  z-index: 1;
+  padding: var(--space-32) var(--gutter);
+}
+
+.act-words h3 {
+  margin-block: var(--space-16) var(--space-20);
+}
+
+@container (46rem < width <= 70rem) {
+  .act-words h3 {
+    font-size: min(var(--size-section), 5cqw);
+  }
+}
+
+.act-words p {
+  max-width: 420px;
+  color: var(--quiet);
+}
+
+.act-words .proof {
+  max-width: 420px;
+  margin-top: var(--space-32);
+}
+
+.stage {
+  position: relative;
+  /* Never higher than the window, so that you can see all of it. A phone held sideways is low. */
+  --whole: max(17rem, 100svh - var(--header) - var(--space-24));
+  height: min(760px, 58cqw, var(--whole));
+  min-width: 0;
+  /* The room below the object, for the hint that you can turn it */
+  --below: var(--space-32);
+}
+
+.stage img,
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: calc(100% - var(--below));
+  object-fit: contain;
+}
+
+/* You take hold of the place, not of the picture in it. */
+.stage :is(img, canvas) {
+  pointer-events: none;
+}
+
+.stage canvas {
+  opacity: 0;
+  transition: opacity var(--time-state) linear;
+}
+
+/* On a stage of its own the canvas is wider, so that the shadow has room. */
+.hold .stage canvas {
+  left: -22%;
+  width: 144%;
+}
+
+.stage[data-live] canvas {
+  opacity: 1;
+}
+
+.stage[data-live] img {
+  opacity: 0;
+}
+
+/* It can be turned (lib/turntable.ts). A finger that goes up or down still scrolls the page, and two still zoom it. */
+.stage[data-live] {
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.stage[data-held] {
+  cursor: grabbing;
+}
+
+/* The hint that you can turn it. Once you know, only the keyboard still needs it. */
+.turn-hint {
+  display: none;
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  width: fit-content;
+  min-height: var(--tap);
+  margin-inline: auto;
+  padding: 0 var(--space-12);
+  border: 0;
+  background: none;
+  color: var(--quiet);
+  cursor: inherit;
+  transition: opacity var(--time-swap) linear;
+}
+
+.stage[data-live] > .turn-hint {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.turn-hint > .arrow:first-child {
+  rotate: 180deg;
+}
+
+[data-turns] .turn-hint:not(:focus-visible) {
+  opacity: 0;
+}
+
+/* On a card it stands on the line of the number. */
+.capability .stage {
+  --below: 0px;
+}
+
+.capability .turn-hint {
+  inset: auto calc(var(--gutter) - var(--space-12)) calc(100% - 12px) auto;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  /* The object starts closed, and its picture shows it open. So the picture only comes when the script doesn't, or says so.
+     Until then it is far above the page. Browsers load what is near, and most visitors never need it. */
+  .stage img {
+    animation: stand-in var(--time-state) 4s both;
+  }
+}
+
+/* The script sets these, so they don't ask about scripts. Browsers before 2023 don't know that question. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .stage[data-waits] img {
+    animation: none;
+  }
+
+  .stage[data-waits]:not([data-still]) img {
+    translate: 0 -100000px;
+    opacity: 0;
+  }
+}
+
+@keyframes stand-in {
+  0% {
+    translate: 0 -100000px;
+    opacity: 0;
+  }
+
+  1% {
+    translate: none;
+    opacity: 0;
+  }
+}
+
+/* The first two are big: each one fills the window, unless that is very low, or so high that the object gets lost in it.
+   With larger text they grow, so that words and object both have room. */
+@media screen and (min-height: 34rem) {
+  .act.big > .hold {
+    min-height: min(100svh - var(--header), 920px);
+  }
+
+  @container (width > 46rem) {
+    .act.big > .hold {
+      min-height: min(100svh - var(--header), 76cqw, 920px);
+    }
+  }
+
+  .big .stage {
+    height: 100%;
+  }
+}
+
+@container (max-width: 46rem) {
+  .hold,
+  .act:nth-of-type(even) > .hold {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .act.big > .hold {
+    grid-template-rows: auto minmax(160px, 1fr);
+  }
+
+  .act:nth-of-type(even) .act-words {
+    order: 0;
+  }
+
+  .act-words {
+    padding-block: var(--space-24) 0;
+  }
+
+  .hold .stage canvas {
+    left: 0;
+    width: 100%;
+  }
+
+  .act-words h3 {
+    margin-block: var(--space-8);
+  }
+
+  .act-words .proof {
+    margin-top: var(--space-12);
+  }
+}
+
+@media print {
+  .stage canvas,
+  .stage[data-live] > .turn-hint {
+    display: none;
+  }
+
+  .stage[data-live] img {
+    opacity: 1;
+  }
+}

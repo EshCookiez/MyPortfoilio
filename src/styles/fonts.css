@@ -1,0 +1,49 @@
+/* Both fonts come from this site, not from Google. scripts/fonts.ts makes the files. */
+@font-face {
+  font-family: "Inter Tight";
+  src: url("../fonts/inter-tight.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/ibm-plex-mono.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+/* Until they arrive, a system font takes their place at the same size, so no line moves. */
+@font-face {
+  font-family: "Inter Tight Fallback";
+  src: local("Arial"), local("Roboto"), local("Helvetica Neue");
+  font-weight: 400;
+  size-adjust: 95.1%;
+  ascent-override: 101.9%;
+  descent-override: 25.3%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Tight Fallback";
+  src: local("Arial Bold"), local("Roboto Bold"), local("Helvetica Neue Bold");
+  font-weight: 600;
+  size-adjust: 92.8%;
+  ascent-override: 104.4%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono Fallback";
+  src: local("Courier New Bold"), local("Courier New");
+  font-weight: 500;
+  ascent-override: 102.5%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --font-sans: "Inter Tight", "Inter Tight Fallback", Inter, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "IBM Plex Mono Fallback", ui-monospace, Menlo, monospace;
+}

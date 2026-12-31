@@ -1,0 +1,505 @@
+/* Section heads */
+.head {
+  align-items: end;
+  padding-block: var(--section-gap) var(--space-48);
+}
+
+.head .text-intro {
+  color: var(--quiet);
+}
+
+.head strong {
+  display: inline-block;
+}
+
+.count {
+  display: inline-block;
+  margin-left: var(--space-16);
+  vertical-align: super;
+  font-weight: 400;
+  color: var(--quiet);
+}
+
+/* Who did what: a gray square for the team, a blue one for JV */
+.mark {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--quiet);
+}
+
+.mark::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--team);
+}
+
+.mark.mine {
+  color: var(--blue);
+  font-weight: 500;
+}
+
+.mark.mine::before {
+  background: var(--blue);
+}
+
+.mark.soon {
+  min-height: var(--control);
+}
+
+/* What I can build */
+.capability {
+  display: flex;
+  flex-direction: column;
+}
+
+.capability .stage {
+  height: min(440px, 33cqw);
+  margin: 0 calc(-1 * var(--gutter)) var(--space-16);
+}
+
+.capability p {
+  max-width: 480px;
+  margin-block: var(--space-8) var(--space-24);
+  color: var(--quiet);
+  text-wrap: pretty;
+}
+
+.proof {
+  margin-top: auto;
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--line);
+}
+
+.proof.bare {
+  border: 0;
+}
+
+/* Selected work */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1px;
+  border-block: 1px solid var(--line);
+  background: var(--line);
+}
+
+.project {
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--page);
+}
+
+.project:nth-child(4n + 1),
+.project:nth-child(4n) {
+  grid-column: span 7;
+}
+
+.project-top {
+  padding: var(--space-24) var(--gutter);
+}
+
+.project-top a {
+  text-decoration: none;
+}
+
+.project-top h3 + p {
+  margin-top: var(--space-4);
+}
+
+.project-top .text-intro {
+  max-width: 560px;
+  min-height: 60px;
+  margin-top: var(--space-16);
+}
+
+.shot {
+  position: relative;
+  display: block;
+  overflow: clip;
+  background: var(--tint);
+}
+
+/* A project picture in layers. The scene covers its frame the way object-fit: cover would, and all layers with it. */
+a.shot,
+.wide-shot {
+  container-type: size;
+}
+
+.scene {
+  --wide: max(100cqw, 160cqh);
+  position: absolute;
+  left: calc((100cqw - var(--wide)) * var(--x));
+  top: calc((100cqh - var(--wide) * 0.625) * var(--y));
+  width: var(--wide);
+  aspect-ratio: 8 / 5;
+  perspective: calc(var(--wide) * 1.7);
+  transition: transform var(--time-fit) var(--ease-fit);
+}
+
+.scene span {
+  position: absolute;
+  inset: 0;
+}
+
+/* At the top of a case study the stage is twice as wide as it is high. The screens keep to the middle. */
+@media not all and (max-width: 37.5rem) {
+  .scene.wide {
+    --wide: max(100cqw, 200cqh);
+    top: calc((100cqh - var(--wide) * 0.5) * var(--y));
+    aspect-ratio: 2;
+    perspective: calc(var(--wide) * 1.36);
+  }
+
+  .scene.wide > :is(.stands, .drops) {
+    inset-inline: 10%;
+  }
+}
+
+.shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--time-fit) var(--ease-fit);
+}
+
+:is(.project, .lab-item) .shot {
+  height: var(--picture-card);
+}
+
+.who {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  gap: var(--space-16) var(--space-32);
+  flex: 1;
+  padding: var(--space-24) var(--gutter) var(--space-16);
+}
+
+.who p {
+  margin-top: var(--space-4);
+  text-wrap: pretty;
+}
+
+.project-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-24);
+  padding: 0 var(--gutter) var(--space-20);
+}
+
+.project-end .text-label {
+  flex-basis: 100%;
+  margin-bottom: var(--space-8);
+  color: var(--quiet);
+}
+
+.also {
+  padding-block: var(--space-32) var(--section-gap);
+}
+
+/* About */
+.about {
+  padding-block: var(--section-gap) var(--block-gap);
+}
+
+.habit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--space-8) var(--space-32);
+  padding-block: var(--space-24);
+  border-bottom: 1px solid var(--line);
+}
+
+.habit:first-child {
+  padding-top: var(--space-12);
+}
+
+.habit p {
+  color: var(--quiet);
+  text-wrap: pretty;
+}
+
+.lists {
+  --gap: var(--space-48);
+}
+
+.lists > * {
+  width: 100%;
+}
+
+.cells.of-many.odd > * {
+  padding-block: var(--space-32) var(--space-48);
+}
+
+/* Lists: experience, education, tools, certificates */
+.list-title {
+  padding-bottom: var(--space-12);
+  border-bottom: 1px solid var(--ink);
+  font-weight: 500;
+}
+
+.list > * {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 var(--space-24);
+  padding-block: var(--space-16);
+  border-bottom: 1px solid var(--line);
+}
+
+.list .text-label {
+  color: var(--quiet);
+}
+
+.list .more {
+  grid-column: 1 / -1;
+  color: var(--quiet);
+  text-wrap: pretty;
+}
+
+.list.terms > * {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+
+.rule-list {
+  width: 100%;
+}
+
+.list.rule-list > * {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding-block: var(--space-12);
+}
+
+/* Lab */
+.lab-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.projects .lab-item {
+  grid-column: span 7;
+  background: var(--page);
+}
+
+.projects .lab-item + .lab-item {
+  grid-column: span 5;
+}
+
+.lab-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: var(--space-24) var(--gutter) var(--space-32);
+}
+
+.lab-text h3 + p {
+  margin-top: var(--space-4);
+}
+
+.lab-text .text-body {
+  max-width: 520px;
+  margin-block: var(--space-16) var(--space-24);
+  color: var(--quiet);
+}
+
+.lab-text .line-up {
+  margin-top: auto;
+}
+
+.lab-text .line-up > .note-line {
+  flex-basis: 100%;
+  color: var(--quiet);
+}
+
+/* While a game runs, it takes the whole width, and the next one moves down beside an empty place. */
+.game {
+  display: flex;
+  flex-direction: column;
+}
+
+.game-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-16) var(--gutter);
+}
+
+.game iframe {
+  display: block;
+  width: 100%;
+  height: clamp(420px, 100dvh - 180px, 760px);
+  border: 0;
+  background: var(--tint);
+}
+
+.projects:has(> [data-playing]) > [data-playing] {
+  grid-column: 1 / -1;
+}
+
+.projects:has(> [data-playing])::after {
+  content: "";
+  grid-column: span 7;
+  background: var(--page);
+}
+
+/* The game needs a keyboard. Small screens and touch screens get a line of text in place of the button. */
+.without-keys {
+  display: none;
+}
+
+@media (hover: none) {
+  .with-keys {
+    display: none !important;
+  }
+
+  .without-keys {
+    display: block;
+  }
+}
+
+/* Contact: on the left the question, and a laptop that shows what you pick. On the right all there is to do.
+   From the title to the button it fits in one window, also in a low one. */
+.contact {
+  display: grid;
+  grid-template: "ask send" auto "answer send" minmax(0, 1fr) / minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.contact-ask {
+  grid-area: ask;
+  padding: var(--block-gap) var(--gutter) 0;
+}
+
+.contact-ask p {
+  max-width: 420px;
+  margin-top: var(--space-16);
+  color: var(--quiet);
+  text-wrap: pretty;
+}
+
+.contact-send {
+  grid-area: send;
+  min-width: 0;
+  padding: var(--block-gap) var(--gutter);
+  border-left: 1px solid var(--line);
+}
+
+.ways {
+  margin-top: var(--space-32);
+  padding-top: var(--space-20);
+  border-top: 1px solid var(--line);
+}
+
+.ways .line-up {
+  gap: 0 var(--space-20);
+}
+
+.address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-12);
+}
+
+.stage.answer {
+  grid-area: answer;
+  height: auto;
+  min-height: 200px;
+  max-height: min(var(--whole) - 13rem, 38cqw);
+}
+
+.stage.answer img {
+  padding: 6%;
+  transition: opacity var(--time-swap) var(--ease-fit);
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+@container (width > 46rem) {
+  .contact-ask h2 {
+    font-size: min(var(--size-section), 5cqw);
+  }
+}
+
+@container (max-width: 70rem) {
+  .project,
+  .project:nth-child(n),
+  .projects .lab-item:nth-child(n) {
+    grid-column: 1 / -1;
+  }
+
+  .project-top .text-intro {
+    min-height: 0;
+  }
+
+  /* With the whole width to itself, a project shows its whole picture: eight wide and five high, unless the window is low.
+     Not with aspect-ratio: in a low window, Safari and Firefox would make the picture narrower too. */
+  .project .shot {
+    height: min(57.8cqw, max(20rem, 100svh - var(--header) - var(--space-48)));
+  }
+}
+
+@container (max-width: 46rem) {
+  .with-keys {
+    display: none !important;
+  }
+
+  .without-keys {
+    display: block;
+  }
+
+  .projects:has(> [data-playing])::after {
+    content: none;
+  }
+
+  .head {
+    row-gap: var(--space-16);
+    padding-bottom: var(--space-32);
+  }
+
+  .capability .stage {
+    height: min(74cqw, var(--whole));
+  }
+
+  .shot,
+  :is(.project, .lab-item) .shot {
+    height: 62cqw;
+    max-height: 430px;
+  }
+
+  .habit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact {
+    grid-template: "ask" auto "send" auto "answer" auto / minmax(0, 1fr);
+  }
+
+  .contact-send {
+    padding-block: var(--space-32) 0;
+    border: 0;
+  }
+
+  .stage.answer {
+    height: 66cqw;
+    max-height: none;
+  }
+}
+
+/* Here two columns would leave too little for the sentence beside a habit. */
+@container (46rem < width <= 53.75rem) {
+  .habit {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-8);
+  }
+}

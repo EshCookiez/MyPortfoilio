@@ -1,0 +1,161 @@
+/* What you tab or jump to stops below the sticky header. */
+:root:has(.site) {
+  scroll-padding-top: var(--header);
+}
+
+.site :is(a, button, input, textarea) {
+  scroll-margin-block: var(--space-16);
+}
+
+.site :is(h1, h2)[id] {
+  scroll-margin-top: var(--space-32);
+}
+
+/* The frame, and the lines between twelve columns */
+.frame {
+  position: relative;
+  width: calc(100% - 2 * var(--frame-margin));
+  max-width: var(--frame);
+  margin-inline: auto;
+  border-inline: 1px solid var(--line);
+}
+
+.section {
+  border-top: 1px solid var(--line);
+}
+
+.inset {
+  padding-inline: var(--gutter);
+}
+
+.block {
+  padding-block: var(--block-gap);
+}
+
+.over-cells {
+  padding-block: var(--block-gap) var(--space-32);
+}
+
+.split {
+  display: grid;
+}
+
+.split > * {
+  min-width: 0;
+  padding-inline: var(--gutter);
+}
+
+.split.of-4-8 {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+}
+
+.split.of-5-7 {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.split.of-7-5 {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.split.middle {
+  align-items: center;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gap, var(--space-16));
+}
+
+.stack > .bracket,
+.stack > .line-up {
+  margin-top: var(--space-16);
+}
+
+.line-up {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12) var(--space-32);
+}
+
+.apart-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16) var(--space-48);
+}
+
+.narrow {
+  max-width: 700px;
+}
+
+/* Cells with a line between them */
+.cells {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border-top: 1px solid var(--line);
+}
+
+.cells > * {
+  min-width: 0;
+  background: var(--page);
+  padding: var(--space-24) var(--gutter) var(--space-32);
+}
+
+.cells.of-many {
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+}
+
+.cells.of-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cells.of-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.cells.of-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@container (max-width: 70rem) {
+  .cells.of-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .split.of-4-8.early {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-32);
+  }
+
+  .cells.of-many.odd {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .cells.of-many.odd > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (max-width: 46rem) {
+  .split:is(.of-4-8, .of-5-7, .of-7-5) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .split:not(.head) > * + * {
+    margin-top: var(--space-32);
+  }
+
+  .cells:is(.of-2, .of-3, .of-4),
+  .cells.of-many.odd {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wide-only {
+    display: none !important;
+  }
+}

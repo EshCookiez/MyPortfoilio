@@ -1,0 +1,76 @@
+/* JV Bayona — generated from tokens.json */
+:root, [data-theme="light"] {
+  --page: #f1f0fa;
+  --ink: #07080d;
+  --quiet: #5b5e6b;
+  --blue: #1226ff;
+  --action: #1226ff;
+  --action-hover: #0716c4;
+  --on-action: #ffffff;
+  --team: #7d8093;
+  --line: #c4c4d4;
+  --tint: #e4e3f1;
+  --field: #ffffff;
+  --error: #b3261e;
+}
+[data-theme="dark"] {
+  --page: #101218;
+  --ink: #f1f0fa;
+  --quiet: #b4b8c7;
+  --blue: #7c93ff;
+  --action: #3347ff;
+  --action-hover: #4c5eff;
+  --on-action: #ffffff;
+  --team: #7d8093;
+  --line: #33363f;
+  --tint: #1b1e27;
+  --field: #1b1e27;
+  --error: #ff9a8f;
+}
+:root {
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --radius-screen: 30px;
+  --radius-phone: 38px;
+  --radius-dot: 50%;
+  --size-hero: min(7rem, 7.8cqw);
+  --size-hero-phone: 15.6cqw;
+  --size-display: clamp(3rem, 1.86rem + 5.71cqw, 7rem);
+  --size-section: clamp(2.25rem, 1.76rem + 3.05cqw, 4.5rem);
+  --size-heading: clamp(1.875rem, 1.77rem + 0.95cqw, 2.625rem);
+  --size-title: clamp(1.5rem, 1.41rem + 0.38cqw, 1.75rem);
+  --size-lead: clamp(1.25rem, 1.13rem + 0.48cqw, 1.5625rem);
+  --size-logo: 2.75rem;
+  --size-intro: 1.25rem;
+  --size-button: 1.125rem;
+  --size-body: 1.0625rem;
+  --size-bracket: 1rem;
+  --size-small: 0.9375rem;
+  --size-label: 0.8125rem;
+  --frame: 1332px;
+  --frame-margin: clamp(0px, 3.75cqw, 54px);
+  --section-gap: clamp(3.25rem, 2.39rem + 4.57cqw, 6.5rem);
+  --block-gap: clamp(3rem, 2.26rem + 3.05cqw, 5rem);
+  --header: 72px;
+  --tap: 44px;
+  --control: 52px;
+  --row: 64px;
+  --picture-object: 250px;
+  --picture-card: 420px;
+  --picture-wide: 660px;
+  --time-press: 100ms;
+  --time-state: 200ms;
+  --time-swap: 350ms;
+  --time-fit: 600ms;
+  --time-hero: 1000ms;
+  --ease-fit: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --font-sans: "Inter Tight", Inter, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}

@@ -1,0 +1,65 @@
+/* Windows high contrast */
+@media (forced-colors: active) {
+  .choice input:checked + span {
+    forced-color-adjust: none;
+    background: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+
+  /* The team's part is an outline, JV's part is filled, so nobody has to tell two colors apart. */
+  .bar i,
+  .mark::before,
+  .marks > *::before,
+  .legend > span::before {
+    forced-color-adjust: none;
+    box-sizing: border-box;
+    border: 2px solid CanvasText;
+    background: Canvas;
+  }
+
+  .header-in::after,
+  .open-to::before,
+  .bar.after i,
+  .mark.mine::before,
+  .marks.mine > *::before,
+  .legend .after-key::before {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+  }
+
+  .mark.mine::before,
+  .marks.mine > *::before {
+    animation: none;
+  }
+
+  .counter {
+    --ink: CanvasText;
+    --team: CanvasText;
+    --blue: Highlight;
+    --page: Canvas;
+  }
+
+  .arrow {
+    stroke: currentColor;
+  }
+
+  .nav a:is([aria-current="true"], [aria-current="page"])::after {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+
+  .field :is(input, textarea) {
+    outline: 0;
+  }
+
+  .field :is(input, textarea):focus {
+    outline: 2px solid Highlight;
+  }
+
+  .cells > *,
+  .projects > * {
+    outline: 1px solid;
+  }
+}
