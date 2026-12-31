@@ -1,0 +1,20 @@
+<!-- @dsCard group="Forms" height=583 subtitle="A label, a box to write in, and room for one message" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=Inter+Tight:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}.demo-row{display:flex;flex-wrap:wrap;gap:var(--space-24) var(--space-48);align-items:flex-end}.demo{display:flex;flex-direction:column;gap:var(--space-12);align-items:flex-start}.demo>p{color:var(--quiet)}.pad{padding:var(--space-24) var(--space-32) var(--space-32)}.gap{display:flex;flex-direction:column;gap:var(--space-32)}.matrix{display:grid;gap:var(--space-24) var(--space-20);align-items:center}
+/* Hover, focus and pressed, held still. Copied from bundle.css. */
+:where(.site) :where(.is-focus){outline:2px solid var(--blue);outline-offset:3px}
+:where(.site) :where(a.is-hover){color:var(--blue)}
+.field input.is-hover,.field textarea.is-hover{border-color:var(--blue)}
+.field input.is-focus,.field textarea.is-focus{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+</style>
+<div class="site"><div class="pad gap">
+<div class="pair" style="gap:var(--space-32)">
+<div><div class="field"><label><span class="strong">Your name</span><input type="text" value=""></label><p class="message bad"></p></div><p class="text-label quiet" style="margin-top:var(--space-12)">Empty</p></div>
+<div><div class="field"><label><span class="strong">Your name</span><input class="is-hover" type="text" value=""></label><p class="message bad"></p></div><p class="text-label quiet" style="margin-top:var(--space-12)">Hover</p></div>
+<div><div class="field is-within"><label><span class="strong">Your name</span><input class="is-focus" type="text" value=""></label><p class="message bad"></p></div><p class="text-label quiet" style="margin-top:var(--space-12)">Focus</p></div>
+<div><div class="field"><label><span class="strong">Your name</span><input type="text" value="Ana Reyes"></label><p class="message bad"></p></div><p class="text-label quiet" style="margin-top:var(--space-12)">Filled</p></div>
+<div><div class="field"><label><span class="strong">Your email</span><input type="text" value="ana@company" aria-invalid="true"></label><p class="message bad"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"></circle><path d="M8 4.2v4.6M8 10.6v1.6"></path></svg><span>Check the email address. It looks incomplete.</span></p></div><p class="text-label quiet" style="margin-top:var(--space-12)">Error</p></div>
+</div>
+<div style="max-width:560px"><div class="field"><label><span class="strong">What should it do?</span><textarea rows="3" placeholder="For example: show our menu and photos, and let people book a table."></textarea></label></div><p class="text-label quiet" style="margin-top:var(--space-12)">Empty, with an example</p></div>
+</div></div>

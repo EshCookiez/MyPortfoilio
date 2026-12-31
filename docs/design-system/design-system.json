@@ -1,0 +1,233 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-29T22:53:35.522Z"
+ },
+ "title": "JV Bayona",
+ "namespace": "JV",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Hero",
+  "Objects",
+  "Projects",
+  "Screens",
+  "Lab"
+ ],
+ "assetGroups": {
+  "Hero": {
+   "name": "Hero",
+   "tile": "l",
+   "order": [
+    "portrait.webp",
+    "ribbon.webp",
+    "sculpture.webp"
+   ],
+   "files": {
+    "portrait.webp": {
+     "name": "portrait.webp",
+     "blob": "f02302e393e9bc3c24e7c5e97a3bb10b",
+     "size": 95290,
+     "type": "image/webp"
+    },
+    "ribbon.webp": {
+     "name": "ribbon.webp",
+     "blob": "20962db5f6d157fb1c5176c98c0ae82d",
+     "size": 263832,
+     "type": "image/webp"
+    },
+    "sculpture.webp": {
+     "name": "sculpture.webp",
+     "blob": "0dd0eea6f107049860f3ec8856f0daf8",
+     "size": 80256,
+     "type": "image/webp"
+    }
+   }
+  },
+  "Objects": {
+   "name": "Objects",
+   "tile": "m",
+   "order": [
+    "cap-site.webp",
+    "cap-web.webp",
+    "cap-mobile.webp",
+    "cap-api.webp",
+    "cap-tools.webp",
+    "cap-tests.webp",
+    "cap-plinth.webp",
+    "broken.webp",
+    "arch-stones.webp",
+    "arch-key.webp",
+    "arch-whole.webp"
+   ],
+   "files": {
+    "cap-site.webp": {
+     "name": "cap-site.webp",
+     "blob": "ccb2826522e49d34c5ac68be85b4e9f4",
+     "size": 35542,
+     "type": "image/webp"
+    },
+    "cap-web.webp": {
+     "name": "cap-web.webp",
+     "blob": "76c6e45ba875a2fc933167b9cd1b6465",
+     "size": 43210,
+     "type": "image/webp"
+    },
+    "cap-mobile.webp": {
+     "name": "cap-mobile.webp",
+     "blob": "85265bda6398140173c50015cd559f80",
+     "size": 32864,
+     "type": "image/webp"
+    },
+    "cap-api.webp": {
+     "name": "cap-api.webp",
+     "blob": "2412ab9ee9fd333e6832c2751202a78d",
+     "size": 45840,
+     "type": "image/webp"
+    },
+    "cap-tools.webp": {
+     "name": "cap-tools.webp",
+     "blob": "9f325ecaa2c833878f7c301a058dafe8",
+     "size": 55608,
+     "type": "image/webp"
+    },
+    "cap-tests.webp": {
+     "name": "cap-tests.webp",
+     "blob": "2f1973a621e9e084d38a3011ccd3a91f",
+     "size": 44240,
+     "type": "image/webp"
+    },
+    "cap-plinth.webp": {
+     "name": "cap-plinth.webp",
+     "blob": "4a67f76a71e6934963bbce6774182fae",
+     "size": 55178,
+     "type": "image/webp"
+    },
+    "broken.webp": {
+     "name": "broken.webp",
+     "blob": "000ca2b87608de1fbe5fad69c088e730",
+     "size": 71108,
+     "type": "image/webp"
+    },
+    "arch-stones.webp": {
+     "name": "arch-stones.webp",
+     "blob": "be4b393f4517fdb9f3a284222ad3ebe2",
+     "size": 38540,
+     "type": "image/webp"
+    },
+    "arch-key.webp": {
+     "name": "arch-key.webp",
+     "blob": "9628cbd91af2a8403f1bc303547f04a5",
+     "size": 7836,
+     "type": "image/webp"
+    },
+    "arch-whole.webp": {
+     "name": "arch-whole.webp",
+     "blob": "cc02a702c877e25f16d308c433c82946",
+     "size": 42358,
+     "type": "image/webp"
+    }
+   }
+  },
+  "Projects": {
+   "name": "Projects",
+   "tile": "l",
+   "order": [
+    "work-pickle.webp",
+    "work-fit.webp",
+    "work-pickle-wide.webp",
+    "work-fit-wide.webp"
+   ],
+   "files": {
+    "work-pickle.webp": {
+     "name": "work-pickle.webp",
+     "blob": "524d6fd84c77929c1baf181b1319bdcd",
+     "size": 55688,
+     "type": "image/webp"
+    },
+    "work-fit.webp": {
+     "name": "work-fit.webp",
+     "blob": "5ddc45bad98781a3a272303c5cd07d7c",
+     "size": 54948,
+     "type": "image/webp"
+    },
+    "work-pickle-wide.webp": {
+     "name": "work-pickle-wide.webp",
+     "blob": "7cfe7c7c6c5a53d1ce2aea08d708d650",
+     "size": 47476,
+     "type": "image/webp"
+    },
+    "work-fit-wide.webp": {
+     "name": "work-fit-wide.webp",
+     "blob": "2ad6ed488d5ac124845bf0e8fd03ebfd",
+     "size": 46586,
+     "type": "image/webp"
+    }
+   }
+  },
+  "Screens": {
+   "name": "Screens",
+   "tile": "m",
+   "order": [
+    "raw-fit1.webp",
+    "raw-fit2.webp",
+    "raw-fit3.webp"
+   ],
+   "files": {
+    "raw-fit1.webp": {
+     "name": "raw-fit1.webp",
+     "blob": "668ac845785db17e9c4e2a6e0589a156",
+     "size": 12810,
+     "type": "image/webp"
+    },
+    "raw-fit2.webp": {
+     "name": "raw-fit2.webp",
+     "blob": "efe00eb02ca972cbc72ec07efca6f4e9",
+     "size": 20742,
+     "type": "image/webp"
+    },
+    "raw-fit3.webp": {
+     "name": "raw-fit3.webp",
+     "blob": "f03903aceb010b9b88fd04152208cb65",
+     "size": 16950,
+     "type": "image/webp"
+    }
+   }
+  },
+  "Lab": {
+   "name": "Lab",
+   "tile": "l",
+   "order": [
+    "lab-forgeit.webp",
+    "lab-pressure.webp"
+   ],
+   "files": {
+    "lab-forgeit.webp": {
+     "name": "lab-forgeit.webp",
+     "blob": "e346a6f88324eea288a03f5e04fbe565",
+     "size": 55394,
+     "type": "image/webp"
+    },
+    "lab-pressure.webp": {
+     "name": "lab-pressure.webp",
+     "blob": "31d1f36ac82eb1a6a29f1af9c35d8957",
+     "size": 52518,
+     "type": "image/webp"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "JV Bayona",
+  "at": "2026-12-31T20:10:27.421Z",
+  "via": "Claude Code",
+  "note": "The cookie is the logo, buttons to visit a site, an example in every message box, the page glides to its sections"
+ }
+}

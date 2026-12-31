@@ -1,0 +1,23 @@
+<!-- @dsCard height=288 -->
+<!-- Blocks: line, team and ink are the stone. blue is the one part that is added.
+     Arrangement: two stone blocks are cut at one angle, 17 to 44, and the blue bar fits the gap.
+     Pattern: 1px rules every space-64, because the site is built from lines on a grid.
+     Steps: every upright side sits on a space-64 line. Blocks are 192, 128 and 64 high. Corners are square, like everything on the site. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=Inter+Tight:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+.cover{position:relative;width:960px;height:288px;overflow:hidden;background:var(--page);font-family:var(--font-sans)}
+.cover svg{position:absolute;inset:0;width:960px;height:288px}
+.rule{stroke:var(--line);stroke-width:1}.stone{fill:var(--line)}.team{fill:var(--team)}.ink{fill:var(--ink)}.part{fill:var(--blue)}
+.name{position:absolute;left:var(--space-32);bottom:56px;margin:0;color:var(--ink);font-size:96px;font-weight:600;line-height:.93;letter-spacing:-.055em;white-space:nowrap}
+.line{position:absolute;left:36px;bottom:var(--space-24);margin:0;color:var(--quiet);font-size:14px;line-height:1.4}
+</style>
+<div class="cover">
+<svg viewBox="0 0 960 288" aria-hidden="true">
+<path class="rule" d="M512.5 0V288"/><path class="rule" d="M576.5 0V288"/><path class="rule" d="M640.5 0V288"/><path class="rule" d="M704.5 0V288"/><path class="rule" d="M768.5 0V288"/><path class="rule" d="M832.5 0V288"/><path class="rule" d="M896.5 0V288"/>
+<polygon class="stone" points="512,96 714.2,96 640,288 512,288"/><polygon class="team" points="785.5,160 896,160 896,288 736,288"/><rect class="ink" x="896" y="224" width="64" height="64"/>
+<polygon class="part" points="742,24 838,24 736,288 640,288"/>
+</svg>
+<p class="name">JV Bayona</p>
+<p class="line">A blue part fits into something gray.</p>
+</div>

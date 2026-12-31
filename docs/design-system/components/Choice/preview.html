@@ -1,0 +1,19 @@
+<!-- @dsCard group="Actions" height=321 subtitle="Pick one of a few" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=Inter+Tight:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}.demo-row{display:flex;flex-wrap:wrap;gap:var(--space-24) var(--space-48);align-items:flex-end}.demo{display:flex;flex-direction:column;gap:var(--space-12);align-items:flex-start}.demo>p{color:var(--quiet)}.pad{padding:var(--space-24) var(--space-32) var(--space-32)}.gap{display:flex;flex-direction:column;gap:var(--space-32)}.matrix{display:grid;gap:var(--space-24) var(--space-20);align-items:center}
+/* Hover, focus and pressed, held still. Copied from bundle.css. */
+:where(.site) :where(.is-focus){outline:2px solid var(--blue);outline-offset:3px}
+.choice input.is-focus+span{outline:2px solid var(--blue);outline-offset:3px}
+:where(.site) :where(a.is-hover){color:var(--blue)}
+.choice.is-hover input:not(:checked)+span{border-color:var(--blue);color:var(--blue)}
+</style>
+<div class="site"><div class="pad gap">
+<fieldset><legend class="text-label" style="margin-bottom:var(--space-12)">I want</legend><div class="choices"><label class="choice"><input type="radio" name="kind" checked><span>A website</span></label><label class="choice"><input type="radio" name="kind"><span>A web app</span></label><label class="choice"><input type="radio" name="kind"><span>A mobile app</span></label><label class="choice"><input type="radio" name="kind"><span>A tool for my team</span></label><label class="choice"><input type="radio" name="kind"><span>Something fixed</span></label><label class="choice"><input type="radio" name="kind"><span>To hire you</span></label><label class="choice"><input type="radio" name="kind"><span>Not sure yet</span></label></div></fieldset>
+<div class="demo-row">
+<div class="demo"><label class="choice"><input type="radio" name="a"><span>Web</span></label><p class="text-label">Rest</p></div>
+<div class="demo"><label class="choice is-hover"><input type="radio" name="b"><span>Web</span></label><p class="text-label">Hover</p></div>
+<div class="demo"><label class="choice"><input type="radio" name="c" checked><span>Web</span></label><p class="text-label">Selected</p></div>
+<div class="demo"><label class="choice"><input class="is-focus" type="radio" name="d"><span>Web</span></label><p class="text-label">Focus</p></div>
+</div>
+</div></div>

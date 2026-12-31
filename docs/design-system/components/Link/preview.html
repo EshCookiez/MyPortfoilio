@@ -1,0 +1,16 @@
+<!-- @dsCard group="Actions" height=290 subtitle="Links in text, and links that lead to proof" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=Inter+Tight:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}.demo-row{display:flex;flex-wrap:wrap;gap:var(--space-24) var(--space-48);align-items:flex-end}.demo{display:flex;flex-direction:column;gap:var(--space-12);align-items:flex-start}.demo>p{color:var(--quiet)}.pad{padding:var(--space-24) var(--space-32) var(--space-32)}.gap{display:flex;flex-direction:column;gap:var(--space-32)}.matrix{display:grid;gap:var(--space-24) var(--space-20);align-items:center}
+/* Hover, focus and pressed, held still. Copied from bundle.css. */
+:where(.site) :where(.is-focus){outline:2px solid var(--blue);outline-offset:3px}
+:where(.site) :where(a.is-hover){color:var(--blue)}
+.button.is-hover .arrow,.bracket.is-hover .arrow,.go.is-hover .arrow,.next.is-hover .arrow,a.work-row.is-hover .arrow{transform:translateX(4px)}
+</style>
+<div class="site"><div class="pad gap">
+<div class="matrix" style="grid-template-columns:104px repeat(3,240px)"><span></span><p class="text-label quiet">Rest</p><p class="text-label quiet">Hover</p><p class="text-label quiet">Focus</p>
+<p class="text-label">Text</p><div><a class="link" href="#">Code on GitHub</a></div><div><a class="link is-hover" href="#">Code on GitHub</a></div><div><a class="link is-focus" href="#">Code on GitHub</a></div>
+<p class="text-label">Arrow</p><div><a class="go inline" href="#">Read the case study <svg class="arrow" viewBox="0 0 26 14" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6"></path></svg></a></div><div><a class="is-hover go inline" href="#">Read the case study <svg class="arrow" viewBox="0 0 26 14" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6"></path></svg></a></div><div><a class="is-focus go inline" href="#">Read the case study <svg class="arrow" viewBox="0 0 26 14" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6"></path></svg></a></div>
+<p class="text-label">Proof</p><div><div class="proof"><a class="go" href="#">FitQuest for Android <svg class="arrow short" viewBox="0 0 26 14" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6"></path></svg></a></div></div><div><div class="proof"><a class="is-hover go" href="#">FitQuest for Android <svg class="arrow short" viewBox="0 0 26 14" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6"></path></svg></a></div></div><div><div class="proof"><a class="is-focus go" href="#">FitQuest for Android <svg class="arrow short" viewBox="0 0 26 14" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6"></path></svg></a></div></div>
+</div>
+</div></div>
