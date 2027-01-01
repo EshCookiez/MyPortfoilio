@@ -12,9 +12,10 @@ import './styles/index.css';
 export const links: LinksFunction = () => [
   { rel: 'preload', href: sans, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
   { rel: 'preload', href: mono, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
-  { rel: 'icon', href: '/favicon-48.png', type: 'image/png', sizes: '48x48' },
-  { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml', sizes: 'any' },
-  { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+  // Browsers keep a tab icon for a long time. Count v up when the icon changes, or people who were here before see the old one.
+  { rel: 'icon', href: '/favicon-48.png?v=2', type: 'image/png', sizes: '48x48' },
+  { rel: 'icon', href: '/favicon.svg?v=2', type: 'image/svg+xml', sizes: 'any' },
+  { rel: 'apple-touch-icon', href: '/apple-touch-icon.png?v=2' },
 ];
 
 /** Without scripts, the header can't notice that you scroll, so it stays solid. And the game can't start. */

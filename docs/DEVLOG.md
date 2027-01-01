@@ -5,7 +5,9 @@ Newest first. Each entry lists what was done, what was decided, what is blocked 
 ## 2027-01-01: Phase 7, final review
 
 **Done**
-- The finished site is reviewed, checked and measured once more, and built the way the host will do it: exactly the files that a commit would hold, in an empty folder, installed from the lock file. Nothing is online yet.
+- The finished site is reviewed, checked and measured once more, and built the way the host will do it: exactly the files that a commit would hold, in an empty folder, installed from the lock file.
+- The new site went online on 1 January 2027. The old one is commit `abef89f`.
+- The icons have a new address (`?v=2` in `src/root.tsx`), because browsers kept showing the old one in their tabs.
 - A tap on "Menu" no longer waits for the scripts (`src/lib/early-press.ts`). While React takes over the page, it answers a press by waking that part of the page at once, and on a slow phone that takes a moment. The menu is the browser's own and doesn't need it.
 - `package.json` asks for Node 24. The host would otherwise build with Node 26, and nothing was tested with that.
 - `site-live.mjs` compares a real address with the build on this computer: pages, files, pictures and headers. It is for the minutes after the launch. The README says how to go live, and how to go back.
@@ -47,7 +49,7 @@ Newest first. Each entry lists what was done, what was decided, what is blocked 
 - Nothing has to be settled before the launch any more: the list in `src/content/open-questions.ts` is empty.
 
 **Next**
-- The launch, after JV's approval.
+- A test message through the form, and a look on a real phone.
 
 ## 2027-01-01: Phase 6, a page that glides, examples in the form, visit buttons, the cookie
 
